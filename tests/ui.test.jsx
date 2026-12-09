@@ -6,6 +6,7 @@ import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import cfg from '../config/sale.config.json';
 import { cmKey, boxContents, formatDateEn } from '../shared/sale.js';
+import { variantFor, variantLabel } from '../shared/variants.js';
 import { makeClient, LIQ, MKT } from './fixtures.js';
 
 let walletState = { connected: false, publicKey: null };
@@ -19,7 +20,7 @@ const { SaleProvider } = await import('../web/src/lib/SaleContext.jsx');
 const { default: App } = await import('../web/src/App.jsx');
 
 async function renderApp(path = '/', clientOpts = {}) {
-  const client = makeClient(clientOpts);
+  const client = clientOpts.client ?? makeClient(clientOpts);
   const utils = render(
     <MemoryRouter initialEntries={[path]}>
       <SaleProvider client={client} pollMs={0}><App /></SaleProvider>
@@ -43,7 +44,7 @@ describe('Home page', () => {
   });
 
   it('shows left / total per rank, read from on-chain data', async () => {
-    await renderApp('/', { redeemed: { [cmKey('e', 'chuot-da')]: 100, [cmKey('e', 'tho-la')]: 23, [cmKey('sss', 'rong-vang')]: 25, [cmKey('sss', 'phuong-hoang')]: 25 } });
+    await renderApp('/', { redeemed: { [cmKey('e', 'stone-mouse')]: 100, [cmKey('e', 'leaf-rabbit')]: 23, [cmKey('sss', 'golden-dragon')]: 25, [cmKey('sss', 'phoenix')]: 25 } });
     await waitFor(() => expect(screen.getByTestId('rank-left-e')).toHaveTextContent('377 / 500 left'));
     expect(screen.getByTestId('rank-left-sss')).toHaveTextContent('Sold out');
     expect(screen.getByTestId('rank-left-ss')).toHaveTextContent('100 / 100 left');
@@ -85,12 +86,12 @@ describe('Home page', () => {
     const mint = vi.fn(async () => ({ signature: 'SIGX', asset: 'ASSETX' }));
     const { client } = await renderApp('/', { mint });
     await user.click(screen.getByTestId('rank-sss'));
-    await user.click(screen.getByTestId('species-phuong-hoang'));
+    await user.click(screen.getByTestId('species-phoenix'));
     expect(screen.getByTestId('contents-list')).toHaveTextContent('Phoenix');
     await waitFor(() => expect(screen.getByTestId('buy-btn')).toBeEnabled());
     await user.click(screen.getByTestId('buy-btn'));
     await waitFor(() => expect(mint).toHaveBeenCalledTimes(1));
-    expect(mint.mock.calls[0].slice(1)).toEqual(['sss', 'phuong-hoang']);
+    expect(mint.mock.calls[0].slice(1)).toEqual(['sss', 'phoenix']);
     // after purchase: shows exactly the chosen contents
     const dialog = await screen.findByTestId('box-open');
     expect(dialog).toHaveTextContent('Box SSS · Phoenix');
@@ -106,7 +107,7 @@ describe('Home page', () => {
   it('sold out or wallet limit reached disables the buy button', async () => {
     walletState = { connected: true, publicKey: 'BuyerPubkey1111111111111111111111111111111' };
     const user = userEvent.setup();
-    const { unmount } = await renderApp('/', { redeemed: { [cmKey('sss', 'rong-vang')]: 25 } });
+    const { unmount } = await renderApp('/', { redeemed: { [cmKey('sss', 'golden-dragon')]: 25 } });
     await user.click(screen.getByTestId('rank-sss'));
     await waitFor(() => expect(screen.getByTestId('buy-btn')).toHaveTextContent('Sold out'));
     expect(screen.getByTestId('buy-btn')).toBeDisabled();
@@ -121,19 +122,101 @@ describe('Home page', () => {
     const user = userEvent.setup();
     await renderApp();
     await user.click(screen.getByTestId('rank-s'));
-    await user.click(screen.getByTestId('species-chim-lua'));
+    await user.click(screen.getByTestId('species-fire-bird'));
     const listed = within(screen.getByTestId('contents-list')).getAllByRole('listitem').map((li) => li.textContent);
     await user.click(screen.getByTestId('preview-btn'));
     const dialog = screen.getByTestId('box-open');
     const opened = within(within(dialog).getByTestId('open-contents')).getAllByRole('listitem').map((li) => li.textContent);
     expect(opened).toEqual(listed);
     expect(dialog).toHaveTextContent('there are no random outcomes');
-    expect(await within(dialog).findByAltText(/Fire Bird/)).toBeInTheDocument();
+    expect(await within(dialog).findByRole('img', { name: /Fire Bird/ }, { timeout: 4000 })).toBeInTheDocument();
   });
 
   it('shows a test-network warning on devnet', async () => {
     await renderApp();
     expect(await screen.findByTestId('cluster-banner')).toHaveTextContent('Devnet');
+  });
+});
+
+describe('Every creature looks unique (cosmetic only, no chance)', () => {
+  it('shows the exact look of the NEXT box before paying, taken from the on-chain sold count', async () => {
+    const user = userEvent.setup();
+    await renderApp('/', { redeemed: { [cmKey('sss', 'phoenix')]: 3 } });
+    await user.click(screen.getByTestId('rank-sss'));
+    await user.click(screen.getByTestId('species-phoenix'));
+    const v = variantFor('sss-phoenix', 4);
+    await waitFor(() => expect(screen.getByTestId('next-look')).toHaveTextContent('#04'));
+    expect(screen.getByTestId('next-look')).toHaveTextContent(variantLabel(v));
+    const big = document.querySelector('.panel .big-art');
+    expect(big.getAttribute('data-look')).toBe(v.code);
+    expect(big.innerHTML).toContain(v.aura.color);
+    expect(big).toHaveAccessibleName(/Phoenix.*#04/);
+  });
+  it('the two species of a rank, and consecutive boxes, never show the same look', async () => {
+    const user = userEvent.setup();
+    const { unmount } = await renderApp('/');
+    const looks = () => [...document.querySelectorAll('.species-card .cart')].map((n) => n.getAttribute('data-look') + n.getAttribute('aria-label'));
+    const a = looks();
+    expect(new Set(a).size).toBe(2);
+    unmount();
+    await renderApp('/', { redeemed: { [cmKey('e', 'stone-mouse')]: 1 } });
+    await waitFor(() => expect(looks()).not.toEqual(a));
+    const b = looks();
+    expect(b[0]).not.toBe(a[0]);
+    expect(b[1]).toBe(a[1]);
+    void user;
+  });
+  it('if someone buys first, the page shows the new next look and asks for a second click (no surprise charge)', async () => {
+    walletState = { connected: true, publicKey: 'BuyerPubkey1111111111111111111111111111111' };
+    const user = userEvent.setup();
+    const base = makeClient({});
+    let calls = 0;
+    const client = {
+      ...base,
+      readMachines: async (...a) => {
+        const ms = await base.readMachines(...a);
+        calls++;
+        if (calls >= 2) ms['e-stone-mouse'] = { ...ms['e-stone-mouse'], redeemed: 1, remaining: ms['e-stone-mouse'].remaining - 1 };
+        return ms;
+      },
+      mint: vi.fn(async () => ({ signature: 'SIGR', asset: 'ASSETR', serial: 2 })),
+    };
+    await renderApp('/', { client });
+    await waitFor(() => expect(screen.getByTestId('buy-btn')).toBeEnabled());
+    expect(screen.getByTestId('next-look')).toHaveTextContent('#001');
+    await user.click(screen.getByTestId('buy-btn'));
+    await waitFor(() => expect(screen.getByTestId('status')).toHaveTextContent(/Another buyer just bought #001/));
+    expect(client.mint).not.toHaveBeenCalled();
+    await waitFor(() => expect(screen.getByTestId('next-look')).toHaveTextContent('#002'));
+    await user.click(screen.getByTestId('buy-btn'));
+    await waitFor(() => expect(client.mint).toHaveBeenCalledTimes(1));
+    const dialog = await screen.findByTestId('box-open');
+    expect(dialog).toHaveTextContent('#002');
+    expect(within(dialog).getByTestId('open-look')).toHaveTextContent(variantLabel(variantFor('e-stone-mouse', 2)));
+  });
+  it('after purchase, the look shown is that of the box number the chain actually minted', async () => {
+    walletState = { connected: true, publicKey: 'BuyerPubkey1111111111111111111111111111111' };
+    const user = userEvent.setup();
+    const mint = vi.fn(async () => ({ signature: 'SIGQ', asset: 'ASSETQ', serial: 5 })); // someone else bought in between
+    await renderApp('/', { mint });
+    await waitFor(() => expect(screen.getByTestId('buy-btn')).toBeEnabled());
+    await user.click(screen.getByTestId('buy-btn'));
+    const dialog = await screen.findByTestId('box-open');
+    expect(within(dialog).getByTestId('open-look')).toHaveTextContent(variantLabel(variantFor('e-stone-mouse', 5)));
+  });
+  it('Terms “not gambling” section and FAQ explain the looks: fixed formula, shown before paying, no rarity', async () => {
+    await renderApp('/terms');
+    const sec = screen.getByTestId('terms-khong-co-bac');
+    expect(sec).toHaveTextContent(/own cosmetic look/);
+    expect(sec).toHaveTextContent(/fixed formula from the box number/);
+    expect(sec).toHaveTextContent(/shown on this page before you pay/);
+    expect(sec).toHaveTextContent(/changes no stats, perks or value/);
+    expect(sec).toHaveTextContent(/never label looks by rarity/);
+  });
+  it('FAQ has the “Does every creature look different?” answer', async () => {
+    await renderApp('/faq');
+    expect(screen.getByText('Does every creature look different?')).toBeInTheDocument();
+    expect(screen.getByTestId('faq-moi-con-khac-nhau')).toHaveTextContent(/not a draw/);
   });
 });
 
@@ -152,7 +235,7 @@ describe('Terms', () => {
 
 describe('Transparency', () => {
   it('shows receiving wallets, live balances, total raised from chain and 90/10 allocation', async () => {
-    const sold = { [cmKey('e', 'chuot-da')]: 10, [cmKey('sss', 'rong-vang')]: 2 }; // 10×0.1 + 2×20 = 41 SOL
+    const sold = { [cmKey('e', 'stone-mouse')]: 10, [cmKey('sss', 'golden-dragon')]: 2 }; // 10×0.1 + 2×20 = 41 SOL
     await renderApp('/transparency', { redeemed: sold, balances: { liquidity: 36_900_000_000n, marketing: 4_100_000_000n } });
     await waitFor(() => expect(screen.getByTestId('total-raised')).toHaveTextContent('41 SOL'));
     expect(screen.getByTestId('w-liquidity-addr')).toHaveTextContent(LIQ);
@@ -167,7 +250,7 @@ describe('Transparency', () => {
   });
 
   it('4-phase liquidity schedule: %, SOL from live raised, sold-out example, LP lock link placeholder', async () => {
-    await renderApp('/transparency', { redeemed: { [cmKey('sss', 'rong-vang')]: 25, [cmKey('sss', 'phuong-hoang')]: 25 } }); // 1000 SOL → thanh khoản 900
+    await renderApp('/transparency', { redeemed: { [cmKey('sss', 'golden-dragon')]: 25, [cmKey('sss', 'phoenix')]: 25 } }); // 1000 SOL → thanh khoản 900
     await waitFor(() => expect(screen.getByTestId('total-raised')).toHaveTextContent('1,000 SOL'));
     const expectNow = { p1: '360', p2: '225', p3: '180', p4: '135' };
     const expectMax = { p1: '1,764', p2: '1,102.5', p3: '882', p4: '661.5' };

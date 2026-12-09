@@ -58,7 +58,9 @@ if (!isMain) {
     if (b < MIN_WALLET_LAMPORTS) console.warn(`⚠ The ${n} wallet is empty. Send at least 0.001 SOL to ${a} before opening the sale (an empty wallet cannot receive transfers below the minimum rent).`);
   }
 }
-await generate({ baseUrl, cfg });
+// Per-box images + metadata are generated at BUILD time (scripts/use-deployment.mjs) from the same deterministic rule;
+// only the local test network needs them right now.
+if (cluster === 'localnet' || arg('art', false)) await generate({ baseUrl, cfg });
 const outFile = path.join(ROOT, 'deployments', `${cluster}.json`);
 fs.mkdirSync(path.dirname(outFile), { recursive: true });
 const existing = fs.existsSync(outFile) ? JSON.parse(fs.readFileSync(outFile, 'utf8')) : undefined;

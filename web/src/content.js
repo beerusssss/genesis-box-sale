@@ -3,7 +3,8 @@ import { formatDateEn, totalSupply } from '../../shared/sale.js';
 
 export const notGamblingPoints = (cfg) => [
   'You know exactly what you get before you buy: the creature species, base stats, skill and perks of each rank are all shown publicly on the home page.',
-  'You choose the rank and the species yourself. There is no mystery box, no drop rate, no randomly rolled rarity, and the stats are fixed too: two boxes of the same rank and species are identical.',
+  'You choose the rank and the species yourself. There is no mystery box, no drop rate, no randomly rolled rarity, and the stats are fixed too: two boxes of the same rank and species have identical contents, stats and perks.',
+  'Every box also has its own cosmetic look (colour shift, background pattern, aura and box number) so that no two creatures are alike. The look is not drawn by luck: it follows a fixed formula from the box number, the next one is shown on this page before you pay, and it changes no stats, perks or value. No look is “rarer” or worth more than another, and we never label looks by rarity.',
   'There is no lottery, prize draw or money prize that depends on chance. There is no element of chance in what you receive.',
   `The supply of each rank is published and hard-capped on-chain (${totalSupply(cfg).toLocaleString('en-US')} boxes in total). Anyone can check how many have been sold and how many are left.`,
   'The “open box” effect is only an animation that shows exactly the contents you chose and saw before buying. It decides nothing.',
@@ -29,7 +30,7 @@ export function termsSections(cfg) {
       title: '2. Fixed contents, shown before purchase',
       body: [
         'Each rank lists its creature species, base stats, skill and perks. You choose the rank and species at the purchase step. The contents do not change after the sale and are exactly as displayed.',
-        'There is no mystery box and no random rarity or stats. The box metadata records the rank, species and stats you chose.',
+        'There is no mystery box and no random rarity or stats. The box metadata records the rank, species, stats and cosmetic look of your box.',
         'For game balance, combat numbers may be adjusted between seasons like in any other game. The rank, species, skin, early-access wave, marketplace fee discount and the perks listed on the home page will not be reduced.',
       ],
     },
@@ -120,6 +121,14 @@ export function faqItems(cfg) {
       a: [
         `Yes, a ${cfg.refund.refundPct}% refund. If the game has not launched by the end of ${d}, you can request a refund within the following ${cfg.refund.windowDays} days. Before launch, both the liquidity and marketing wallets are held untouched, so there is always enough to refund.`,
         'Details are on the Terms page.',
+      ],
+    },
+    {
+      id: 'moi-con-khac-nhau',
+      q: 'Does every creature look different?',
+      a: [
+        'Yes. Every box gets its own cosmetic look: a colour shift, a background pattern, an aura colour and its box number. No two boxes of the same species ever look alike.',
+        'The look is not a draw. It follows a fixed formula from the species and the box number, so the site can show you the exact look of the next box before you pay. If someone else buys first, you receive the next number instead, and the page shows that look. Looks are purely visual: they change no stats or perks, and none is rarer or worth more than another.',
       ],
     },
     {

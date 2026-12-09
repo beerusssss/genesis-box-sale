@@ -1,8 +1,21 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="Box SS">
-<ellipse cx="100" cy="182" rx="70" ry="9" fill="#000" opacity=".35"/>
-<rect x="40" y="95" width="120" height="80" rx="8" fill="#d94fa8"/><rect x="40" y="95" width="120" height="80" rx="8" fill="#000" opacity=".18"/>
-<rect x="92" y="95" width="16" height="80" fill="#ffd54a" opacity=".9"/>
+<defs>
+<linearGradient id="bx-ss-b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d94fa8"/><stop offset="1" stop-color="#d94fa8" stop-opacity=".55"/></linearGradient>
+<linearGradient id="bx-ss-d" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></linearGradient>
+<linearGradient id="bx-ss-rb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff5f6d"/><stop offset=".25" stop-color="#ffc371"/><stop offset=".5" stop-color="#f5e642"/><stop offset=".75" stop-color="#3ddc97"/><stop offset="1" stop-color="#5ad1ff"/></linearGradient>
+<radialGradient id="bx-ss-g" cx="50%" cy="55%" r="50%"><stop offset="0" stop-color="#d94fa8" stop-opacity="0.46"/><stop offset="1" stop-color="#d94fa8" stop-opacity="0"/></radialGradient>
+</defs>
+<circle cx="100" cy="105" r="92" fill="url(#bx-ss-g)"/>
+<ellipse cx="100" cy="180" rx="66" ry="8" fill="#000" opacity=".4"/>
+<rect x="40" y="95" width="120" height="82" rx="9" fill="url(#bx-ss-b)"/><rect x="40" y="95" width="120" height="82" rx="9" fill="url(#bx-ss-d)"/>
+<rect x="40" y="95" width="120" height="82" rx="9" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="1.5"/>
+<rect x="92" y="95" width="16" height="82" fill="#ffe08a" opacity=".95"/>
+
 <g style="transform-origin:40px 95px;transform:none;transition:transform .7s">
-<rect x="34" y="70" width="132" height="30" rx="8" fill="#d94fa8"/><rect x="92" y="70" width="16" height="30" fill="#ffd54a"/></g>
-<circle cx="100" cy="110" r="70" fill="#d94fa8" opacity=".15"/>
-<text x="100" y="150" text-anchor="middle" font-family="Noto Sans, DejaVu Sans, sans-serif" font-weight="800" font-size="30" fill="#fff" opacity=".95">SS</text></svg>
+<rect x="33" y="68" width="134" height="32" rx="9" fill="url(#bx-ss-b)"/><rect x="33" y="68" width="134" height="32" rx="9" fill="#fff" opacity=".12"/>
+<rect x="33" y="68" width="134" height="32" rx="9" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="1.5"/>
+<rect x="92" y="68" width="16" height="32" fill="#ffe08a"/></g>
+<circle cx="100" cy="122" r="12" fill="#ffe08a" stroke="#fff" stroke-opacity=".6" stroke-width="1.5"/>
+<text x="100" y="128" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-weight="800" font-size="11" fill="#1a0f2e">SS</text>
+<path d="M30 40 l3 -9 l3 9 l9 3 l-9 3 l-3 9 l-3 -9 l-9 -3Z" fill="#fff" opacity=".85"/><path d="M164 50 l2 -6 l2 6 l6 2 l-6 2 l-2 6 l-2 -6 l-6 -2Z" fill="#fff" opacity=".7"/>
+</svg>

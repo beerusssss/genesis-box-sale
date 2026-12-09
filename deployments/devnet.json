@@ -1,221 +1,220 @@
 {
   "cluster": "devnet",
   "authority": "GftBoeEjmUR79SckEib8Zh8p7mQ6zWefR9NEDGqx6VtF",
-  "collection": "4sgx5WHLfcKiy6kqEJcV78jP1dbroFigdavh63VBpwrR",
+  "collection": "2uKqSqiP6c3AL362mZyvALbgugsHo9wEuwMLKLjrZpS1",
   "liquidityWallet": "G4ZqkQk8EcX2opmWM8ineqb1PhRMC44Y2XJG6qsD4ejF",
   "marketingWallet": "DdtfHmRbULUP559NTiEoHv8ecqtnjWTsKPme2ncQQc9o",
-  "publicBaseUrl": "http://localhost:5173",
-  "createdAt": "2026-12-09T06:28:40.724Z",
+  "publicBaseUrl": "https://genesis-box-sale.onrender.com",
+  "createdAt": "2026-12-09T07:47:10.998Z",
   "machines": {
-    "e-chuot-da": {
+    "e-stone-mouse": {
       "rank": "e",
-      "species": "chuot-da",
-      "candyMachine": "ELqXwsynV6Q79T51ehSQ3YATi53KE6d3FSEbgtCE6ppi",
-      "itemsAvailable": 2,
-      "priceLamports": "1000000",
-      "liquidityLamports": "900000",
-      "marketingLamports": "100000",
+      "species": "stone-mouse",
+      "candyMachine": "8E34Gsdr3N3Z7YXkxPfxtnWwsTCyrbELWLuUq7AxqMkX",
+      "itemsAvailable": 250,
+      "priceLamports": "100000000",
+      "liquidityLamports": "90000000",
+      "marketingLamports": "10000000",
       "limit": 2,
       "mintLimitId": 0,
       "done": true,
-      "candyGuard": "2ZNcEnNnKtbfcZTKvJaksdfkVtU9s9FVpPyWCfbwmmfQ"
+      "candyGuard": "3oxSc7RhqfFQZ4UeacbtBGYVFXzCJuQZBo7ogowDUjCC"
     },
-    "e-tho-la": {
+    "e-leaf-rabbit": {
       "rank": "e",
-      "species": "tho-la",
-      "candyMachine": "AcRvQ2kpybxtAdezXXvANVr27UApuhg9FRaQYbdWq9Bx",
-      "itemsAvailable": 2,
-      "priceLamports": "1000000",
-      "liquidityLamports": "900000",
-      "marketingLamports": "100000",
+      "species": "leaf-rabbit",
+      "candyMachine": "893af53CcvKk1gJgZtPu6bHXFzKeXCtid7xc8xmPUBXg",
+      "itemsAvailable": 250,
+      "priceLamports": "100000000",
+      "liquidityLamports": "90000000",
+      "marketingLamports": "10000000",
       "limit": 2,
       "mintLimitId": 1,
       "done": true,
-      "candyGuard": "G7zt2yot2yV69UB8kv5azvGKqHwMDG2zXjZcpMv6Xx6e"
+      "candyGuard": "GhRmj6V51rQyyfudhTGEJSGmWNrimTBraRMt5XscriCa"
     },
-    "d-cao-lam": {
+    "d-blue-fox": {
       "rank": "d",
-      "species": "cao-lam",
-      "candyMachine": "81QQe3WQuxYreSpETsko7ZGELjdngQt1yRcoqtfSAjv2",
-      "itemsAvailable": 2,
-      "priceLamports": "2000000",
-      "liquidityLamports": "1800000",
-      "marketingLamports": "200000",
+      "species": "blue-fox",
+      "candyMachine": "GrKzZRGPwZnMkyu3n4vCBgHQExhvMChqszBpxGMa5CBT",
+      "itemsAvailable": 250,
+      "priceLamports": "200000000",
+      "liquidityLamports": "180000000",
+      "marketingLamports": "20000000",
       "limit": 2,
       "mintLimitId": 2,
       "done": true,
-      "candyGuard": "5zxwQgUJq6ZtB6AkenW8JksvCMGkGX5FGpFEQ2SD16GU"
+      "candyGuard": "CkkZjxDv9qM4mzgpgbv4fXPv2MNDaf85ypxtTbYJjvyg"
     },
-    "d-rua-dong": {
+    "d-bronze-turtle": {
       "rank": "d",
-      "species": "rua-dong",
-      "candyMachine": "8NAZsCHjVv34JnfgzMCZ89GbnktxcVS152zkjQeXV9aQ",
-      "itemsAvailable": 2,
-      "priceLamports": "2000000",
-      "liquidityLamports": "1800000",
-      "marketingLamports": "200000",
+      "species": "bronze-turtle",
+      "candyMachine": "7XUjGLgVi2H6U1tX5BEibed3MTnEesAYAEFDEtpRvYGv",
+      "itemsAvailable": 250,
+      "priceLamports": "200000000",
+      "liquidityLamports": "180000000",
+      "marketingLamports": "20000000",
       "limit": 2,
       "mintLimitId": 3,
       "done": true,
-      "candyGuard": "8rStujfSTbRBhbuEdkoTRMeuG8QgRhVHifdQLKpGYhgx"
+      "candyGuard": "6Ytp8dRPnB6JESzw4tyjAnTGi4SMVsKoxujWCeuhRPts"
     },
-    "c-soi-xam": {
+    "c-grey-wolf": {
       "rank": "c",
-      "species": "soi-xam",
-      "candyMachine": "3VbsTG7QBaR5qubn3JXLmNbQ6mWQXVf3Sg8Bqeu4Rtcx",
-      "itemsAvailable": 2,
-      "priceLamports": "5000000",
-      "liquidityLamports": "4500000",
-      "marketingLamports": "500000",
+      "species": "grey-wolf",
+      "candyMachine": "HnnKMqAKGHWM7Bwyam2p5ffVbyizrcNQEpdpNMoraurt",
+      "itemsAvailable": 250,
+      "priceLamports": "500000000",
+      "liquidityLamports": "450000000",
+      "marketingLamports": "50000000",
       "limit": 2,
       "mintLimitId": 4,
       "done": true,
-      "candyGuard": "CiEhJGMZsnMuwWeJmgifUDpuYvFuYa4iJLmxgCTGYBB"
+      "candyGuard": "BcT1gczAZaiqFwxzWdJenUucUp2tHdzHTiayoMbWsox7"
     },
-    "c-cu-dem": {
+    "c-night-owl": {
       "rank": "c",
-      "species": "cu-dem",
-      "candyMachine": "GTVw1CnHt9gALyqbLFNgNBUqkj4dWv5cpqUFSMD39AG7",
-      "itemsAvailable": 2,
-      "priceLamports": "5000000",
-      "liquidityLamports": "4500000",
-      "marketingLamports": "500000",
+      "species": "night-owl",
+      "candyMachine": "CHVZYEXpTp8VZEgKJtMsMHjEkWdWMuAswmiwroT1ja9B",
+      "itemsAvailable": 250,
+      "priceLamports": "500000000",
+      "liquidityLamports": "450000000",
+      "marketingLamports": "50000000",
       "limit": 2,
       "mintLimitId": 5,
       "done": true,
-      "candyGuard": "dLqFjxKGhYNMxJ4HTJVEgE5GSAyxP57prxWadHzVu7w"
+      "candyGuard": "9thn6deoVgCtTzaz9KWx4ZZXaW1NE9VQQYEZivboiu9o"
     },
-    "b-ho-van": {
+    "b-striped-tiger": {
       "rank": "b",
-      "species": "ho-van",
-      "candyMachine": "8Bmz2AP7pCEjqSdJEzVRUByK4qeg4qMV8q2jY3KJKbx9",
-      "itemsAvailable": 2,
-      "priceLamports": "10000000",
-      "liquidityLamports": "9000000",
-      "marketingLamports": "1000000",
+      "species": "striped-tiger",
+      "candyMachine": "5h5S8jsjBHs3rWqTNT83xqzu57EFJfEBJaU2w35Rm8B9",
+      "itemsAvailable": 250,
+      "priceLamports": "1000000000",
+      "liquidityLamports": "900000000",
+      "marketingLamports": "100000000",
       "limit": 1,
       "mintLimitId": 6,
       "done": true,
-      "candyGuard": "373jjAnyCFPUJW5r3iUbVTENAT8DDn2LHk7YojTMzQB8"
+      "candyGuard": "CiFDaDwiJBfeSq5FdK535Dnaktds3x3V8GUi6DMeGReS"
     },
-    "b-gau-giap": {
+    "b-armored-bear": {
       "rank": "b",
-      "species": "gau-giap",
-      "candyMachine": "4CMjSmAa8mHT5vpJBHydvdU4VpBPtkCYvxY53bfzSXU3",
-      "itemsAvailable": 2,
-      "priceLamports": "10000000",
-      "liquidityLamports": "9000000",
-      "marketingLamports": "1000000",
+      "species": "armored-bear",
+      "candyMachine": "ERbGVoryf8v1e9T2QzEKwtz8hypoLEufdbej1NEE4VmN",
+      "itemsAvailable": 250,
+      "priceLamports": "1000000000",
+      "liquidityLamports": "900000000",
+      "marketingLamports": "100000000",
       "limit": 1,
       "mintLimitId": 7,
       "done": true,
-      "candyGuard": "HqfWUmPnij8qBMXRDUpNB1YJW5VDw5FYR7FV3SQ1bKWZ"
+      "candyGuard": "BbxAPp8sfJZwoHDHuVhAq2gavy1UK4gdN4rWK5vmZzT2"
     },
-    "a-su-tu-lua": {
+    "a-fire-lion": {
       "rank": "a",
-      "species": "su-tu-lua",
-      "candyMachine": "DnmMBszaFCMBUMrhoChCS8BHvKbQaBFpvWWGqohSCXJu",
-      "itemsAvailable": 2,
-      "priceLamports": "20000000",
-      "liquidityLamports": "18000000",
-      "marketingLamports": "2000000",
+      "species": "fire-lion",
+      "candyMachine": "G8jLYeRoF5YPSsXirsahH7UhiwZb8H8a8NgUzjaKpveS",
+      "itemsAvailable": 250,
+      "priceLamports": "2000000000",
+      "liquidityLamports": "1800000000",
+      "marketingLamports": "200000000",
       "limit": 1,
       "mintLimitId": 8,
       "done": true,
-      "candyGuard": "96xfcKhoJFcvBvmW7xvnKoqzfpSWmiN4vgw6jyAbKrSo"
+      "candyGuard": "yxuGrhLT6PVwGkJDE1euCCAXftgoPUT3RDwqdLYXMgy"
     },
-    "a-huou-nguyet": {
+    "a-moon-deer": {
       "rank": "a",
-      "species": "huou-nguyet",
-      "candyMachine": "9KVFL7fpKisGwHGqG6ZtR5YFBBGGb34fJtm7NjdSaaez",
-      "itemsAvailable": 2,
-      "priceLamports": "20000000",
-      "liquidityLamports": "18000000",
-      "marketingLamports": "2000000",
+      "species": "moon-deer",
+      "candyMachine": "B1TuhczJzsnf6YSSXVK7tadiaPH6xrKcZmwV459ri1RS",
+      "itemsAvailable": 250,
+      "priceLamports": "2000000000",
+      "liquidityLamports": "1800000000",
+      "marketingLamports": "200000000",
       "limit": 1,
       "mintLimitId": 9,
       "done": true,
-      "candyGuard": "EbKi8UrFKghZ22arwojLuvxnQD8CmbAXk3MVn9kUKE3A"
+      "candyGuard": "AJVz5rfNqLNRuAdDJvLHWzz8VX4TBGDuPzjsEW6ADstg"
     },
-    "s-rong-con": {
+    "s-baby-dragon": {
       "rank": "s",
-      "species": "rong-con",
-      "candyMachine": "7go5XhvCqg8A1mSD9ZSWFvc7ETHUbftRZbnHdQxjF45c",
-      "itemsAvailable": 2,
-      "priceLamports": "50000000",
-      "liquidityLamports": "45000000",
-      "marketingLamports": "5000000",
+      "species": "baby-dragon",
+      "candyMachine": "2vPETsr6ruCkQB9rJ3Nh8LdDrM2ErJu4oW5bEZEzQuJC",
+      "itemsAvailable": 100,
+      "priceLamports": "5000000000",
+      "liquidityLamports": "4500000000",
+      "marketingLamports": "500000000",
       "limit": 1,
       "mintLimitId": 10,
       "done": true,
-      "candyGuard": "AFdS4Kow3ZEuR1iSDPwDsihKocXAyxUBS2rHFxppybK3"
+      "candyGuard": "FCdT234Xepax3u5ZMZwPAvSXnVjFNVeLq6APb8WmKf9J"
     },
-    "s-chim-lua": {
+    "s-fire-bird": {
       "rank": "s",
-      "species": "chim-lua",
-      "candyMachine": "8Gz2vaM5Y7iBRwHpux55XcMost41uaPrf5jpCPUWt1Fg",
-      "itemsAvailable": 2,
-      "priceLamports": "50000000",
-      "liquidityLamports": "45000000",
-      "marketingLamports": "5000000",
+      "species": "fire-bird",
+      "candyMachine": "66Qno9AZpm8eT5VkmE38ikAmmdthRJ1yHc5FAr3PMPp4",
+      "itemsAvailable": 100,
+      "priceLamports": "5000000000",
+      "liquidityLamports": "4500000000",
+      "marketingLamports": "500000000",
       "limit": 1,
       "mintLimitId": 11,
       "done": true,
-      "candyGuard": "Bs7nFbfznSSz1KyZwFjzGm8oUZaeSEZMEAyoqH1NSPUw"
+      "candyGuard": "FG4v2jGczSRfQGr9kpPgDgDeZVcWSvUoqoz6HEiXDGp3"
     },
-    "ss-cuu-vi-ho": {
+    "ss-nine-tailed-fox": {
       "rank": "ss",
-      "species": "cuu-vi-ho",
-      "candyMachine": "FPH8TuWwpAUhU6JPtUGm3LT5Dw9NiyrXhmxHfjTtKXCL",
-      "itemsAvailable": 2,
-      "priceLamports": "100000000",
-      "liquidityLamports": "90000000",
-      "marketingLamports": "10000000",
+      "species": "nine-tailed-fox",
+      "candyMachine": "46mw4nW8NXiBAVtXJysDgR45i5nFzPZecE7Zks7gea4Z",
+      "itemsAvailable": 50,
+      "priceLamports": "10000000000",
+      "liquidityLamports": "9000000000",
+      "marketingLamports": "1000000000",
       "limit": 1,
       "mintLimitId": 12,
       "done": true,
-      "candyGuard": "3sHvQxA5F7bJAqGYcYosBYJqJYbHVktTvKukyDAyQH6S"
+      "candyGuard": "G7g4iG43BJGAgQ7RMM8HCtAAhtz92AanW83krxUnmgmw"
     },
-    "ss-ky-lan": {
+    "ss-qilin": {
       "rank": "ss",
-      "species": "ky-lan",
-      "candyMachine": "2SXdD7anPjAnxY6AuvCUhA85Hno8k27XGY3eaMSX4XZi",
-      "itemsAvailable": 2,
-      "priceLamports": "100000000",
-      "liquidityLamports": "90000000",
-      "marketingLamports": "10000000",
+      "species": "qilin",
+      "candyMachine": "A2qdNQgefXTHXmCZqmzspzhYRd6cdv5k1CeWHdB8ywBV",
+      "itemsAvailable": 50,
+      "priceLamports": "10000000000",
+      "liquidityLamports": "9000000000",
+      "marketingLamports": "1000000000",
       "limit": 1,
       "mintLimitId": 13,
       "done": true,
-      "candyGuard": "CvLdDH6LcbRtUCdvqBiF4zp66F61NMQsYRd4xTQ1UnCY"
+      "candyGuard": "Cm6CefPtue4oyKXNEGu4vEGHzWJWdYSiD5eeJske1BEE"
     },
-    "sss-rong-vang": {
+    "sss-golden-dragon": {
       "rank": "sss",
-      "species": "rong-vang",
-      "candyMachine": "GhzbJUC4RR8ZvtNo3xMUYViPccTkGc6zBNDyGBgAdnFu",
-      "itemsAvailable": 2,
-      "priceLamports": "200000000",
-      "liquidityLamports": "180000000",
-      "marketingLamports": "20000000",
+      "species": "golden-dragon",
+      "candyMachine": "H4E7zekKRFAEAHQVa9RRZbppYhZ1a8tSGYbodoK75W5b",
+      "itemsAvailable": 25,
+      "priceLamports": "20000000000",
+      "liquidityLamports": "18000000000",
+      "marketingLamports": "2000000000",
       "limit": 1,
       "mintLimitId": 14,
       "done": true,
-      "candyGuard": "Cz1bfpdvFWpEG6RvRg1j7xifendmHo98srzoVyndKnap"
+      "candyGuard": "MS1YTohQwnKz13U7P1sAVdTPib7WYmn26fuwdbZPRxo"
     },
-    "sss-phuong-hoang": {
+    "sss-phoenix": {
       "rank": "sss",
-      "species": "phuong-hoang",
-      "candyMachine": "2AAmVydmERbsEiYirFfVn4AwNmrVsKtg6kFinRRK9gQs",
-      "itemsAvailable": 2,
-      "priceLamports": "200000000",
-      "liquidityLamports": "180000000",
-      "marketingLamports": "20000000",
+      "species": "phoenix",
+      "candyMachine": "QHrKWaEe59mtub15vACebRGAfFMet1vaDixdpXY2UzE",
+      "itemsAvailable": 25,
+      "priceLamports": "20000000000",
+      "liquidityLamports": "18000000000",
+      "marketingLamports": "2000000000",
       "limit": 1,
       "mintLimitId": 15,
       "done": true,
-      "candyGuard": "9yRTDxYHA1JxwNrR8dQ7TXhpWQPUK9bnaKQCiUPmabQN"
+      "candyGuard": "ArbrwiDcXdv51VJx4pQSZnemrx8TMdteT3Xmu8zWj8jh"
     }
   },
-  "priceScale": 0.01,
-  "completedAt": "2026-12-09T06:30:31.203Z"
+  "completedAt": "2026-12-09T07:48:04.613Z"
 }

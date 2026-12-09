@@ -1,5 +1,5 @@
-// Mua thử trên devnet bằng ví thử nghiệm (.secrets/<cluster>/test-buyer.json) và đối chiếu số tiền vào hai ví.
-// Dùng: node scripts/devnet-smoke.mjs --cluster devnet --boxes e:chuot-da,d:cao-lam
+// Test purchase on devnet with a test wallet (.secrets/<cluster>/test-buyer.json); checks the amounts landing in both wallets.
+// Usage: node scripts/devnet-smoke.mjs --cluster devnet --boxes e:stone-mouse,d:blue-fox
 import fs from 'node:fs';
 import path from 'node:path';
 import { publicKey, sol, transactionBuilder } from '@metaplex-foundation/umi';
@@ -14,7 +14,7 @@ const arg = (n, d) => { const i = process.argv.indexOf(`--${n}`); return i > 0 ?
 const cluster = arg('cluster', 'devnet');
 const dep = JSON.parse(fs.readFileSync(path.join(ROOT, 'deployments', `${cluster}.json`), 'utf8'));
 const rpc = process.env.RPC_URL || { localnet: 'http://127.0.0.1:8899', devnet: 'https://api.devnet.solana.com' }[cluster];
-const boxes = (arg('boxes', 'e:chuot-da')).split(',').map((s) => s.split(':'));
+const boxes = (arg('boxes', 'e:stone-mouse')).split(',').map((s) => s.split(':'));
 const fund = BigInt(Math.round(Number(arg('fund', '0.03')) * 1e9));
 
 const authority = makeUmi(rpc, loadOrCreateKeypair(cluster, 'authority').secretKey);
@@ -30,10 +30,10 @@ await ensureWalletFunded(authority, dep.marketingWallet);
 for (const [rankId, spId] of boxes) {
   const m = dep.machines[`${rankId}-${spId}`];
   const l0 = await bal(dep.liquidityWallet), k0 = await bal(dep.marketingWallet);
-  const { signature, asset } = await mintBox(buyer, dep, rankId, spId);
+  const { signature, asset, serial } = await mintBox(buyer, dep, rankId, spId);
   const l1 = await bal(dep.liquidityWallet), k1 = await bal(dep.marketingWallet);
   const a = await fetchAsset(buyer, publicKey(asset));
   const sigB58 = (await import('bs58')).default?.encode?.(signature) ?? Buffer.from(signature).toString('hex');
-  console.log(`✔ ${rankId}/${spId}: asset ${asset} · name "${a.name}" · liquidity wallet +${Number(l1 - l0) / 1e9} SOL (expected ${Number(m.liquidityLamports) / 1e9}) · marketing wallet +${Number(k1 - k0) / 1e9} SOL (expected ${Number(m.marketingLamports) / 1e9}) · tx ${sigB58}`);
-  if (l1 - l0 !== BigInt(m.liquidityLamports) || k1 - k0 !== BigInt(m.marketingLamports)) { console.error('✗ SỐ TIỀN KHÔNG KHỚP'); process.exitCode = 1; }
+  console.log(`✔ ${rankId}/${spId}: asset ${asset} · name "${a.name}" (box #${serial}) · uri ${a.uri} · liquidity wallet +${Number(l1 - l0) / 1e9} SOL (expected ${Number(m.liquidityLamports) / 1e9}) · marketing wallet +${Number(k1 - k0) / 1e9} SOL (expected ${Number(m.marketingLamports) / 1e9}) · tx ${sigB58}`);
+  if (l1 - l0 !== BigInt(m.liquidityLamports) || k1 - k0 !== BigInt(m.marketingLamports)) { console.error('✗ AMOUNTS DO NOT MATCH'); process.exitCode = 1; }
 }

@@ -83,7 +83,7 @@
       },
       "species": [
         {
-          "id": "chuot-da",
+          "id": "stone-mouse",
           "name": "Stone Mouse",
           "element": "Defender",
           "elementIcon": "🛡️",
@@ -97,7 +97,7 @@
           }
         },
         {
-          "id": "tho-la",
+          "id": "leaf-rabbit",
           "name": "Leaf Rabbit",
           "element": "Archer",
           "elementIcon": "🏹",
@@ -129,7 +129,7 @@
       },
       "species": [
         {
-          "id": "cao-lam",
+          "id": "blue-fox",
           "name": "Blue Fox",
           "element": "Mage",
           "elementIcon": "🔮",
@@ -143,7 +143,7 @@
           }
         },
         {
-          "id": "rua-dong",
+          "id": "bronze-turtle",
           "name": "Bronze Turtle",
           "element": "Defender",
           "elementIcon": "🛡️",
@@ -175,7 +175,7 @@
       },
       "species": [
         {
-          "id": "soi-xam",
+          "id": "grey-wolf",
           "name": "Grey Wolf",
           "element": "Swordsman",
           "elementIcon": "⚔️",
@@ -189,7 +189,7 @@
           }
         },
         {
-          "id": "cu-dem",
+          "id": "night-owl",
           "name": "Night Owl",
           "element": "Archer",
           "elementIcon": "🏹",
@@ -221,7 +221,7 @@
       },
       "species": [
         {
-          "id": "ho-van",
+          "id": "striped-tiger",
           "name": "Striped Tiger",
           "element": "Swordsman",
           "elementIcon": "⚔️",
@@ -235,7 +235,7 @@
           }
         },
         {
-          "id": "gau-giap",
+          "id": "armored-bear",
           "name": "Armored Bear",
           "element": "Defender",
           "elementIcon": "🛡️",
@@ -267,7 +267,7 @@
       },
       "species": [
         {
-          "id": "su-tu-lua",
+          "id": "fire-lion",
           "name": "Fire Lion",
           "element": "Swordsman",
           "elementIcon": "⚔️",
@@ -281,7 +281,7 @@
           }
         },
         {
-          "id": "huou-nguyet",
+          "id": "moon-deer",
           "name": "Moon Deer",
           "element": "Mage",
           "elementIcon": "🔮",
@@ -313,7 +313,7 @@
       },
       "species": [
         {
-          "id": "rong-con",
+          "id": "baby-dragon",
           "name": "Baby Dragon",
           "element": "Mage",
           "elementIcon": "🔮",
@@ -327,7 +327,7 @@
           }
         },
         {
-          "id": "chim-lua",
+          "id": "fire-bird",
           "name": "Fire Bird",
           "element": "Archer",
           "elementIcon": "🏹",
@@ -359,7 +359,7 @@
       },
       "species": [
         {
-          "id": "cuu-vi-ho",
+          "id": "nine-tailed-fox",
           "name": "Nine-Tailed Fox",
           "element": "Mage",
           "elementIcon": "🔮",
@@ -373,7 +373,7 @@
           }
         },
         {
-          "id": "ky-lan",
+          "id": "qilin",
           "name": "Qilin",
           "element": "Defender",
           "elementIcon": "🛡️",
@@ -405,7 +405,7 @@
       },
       "species": [
         {
-          "id": "rong-vang",
+          "id": "golden-dragon",
           "name": "Golden Dragon",
           "element": "Swordsman",
           "elementIcon": "⚔️",
@@ -419,7 +419,7 @@
           }
         },
         {
-          "id": "phuong-hoang",
+          "id": "phoenix",
           "name": "Phoenix",
           "element": "Mage",
           "elementIcon": "🔮",

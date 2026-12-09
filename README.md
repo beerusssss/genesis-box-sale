@@ -50,7 +50,8 @@ Project decision: **both the marketing (10%) and liquidity (90%) money stay unto
 In Australia, gambling needs three elements: **a stake + chance + a prize of value**. This box removes the chance element:
 
 - **Fixed contents, shown before purchase**: species, stats, skill and perks of each rank.
-- **You choose the rank and species yourself**; no mystery box, no drop rate, no rarity roll, and **stats are fixed too** (two boxes of the same rank and species are identical).
+- **You choose the rank and species yourself**; no mystery box, no drop rate, no rarity roll, and **stats are fixed too** (two boxes of the same rank and species have identical contents, stats and perks).
+- **Every creature gets its own cosmetic look, with no chance involved**: colour shift, pattern, aura and a box-number badge are a fixed formula of *species + box number* (`shared/variants.js`; a bijection over 576 looks per species, more than the largest supply of 250, so no two boxes of a species are alike). The next look is shown on the page before you pay. It changes no stats, perks or value, and looks are never labelled by rarity.
 - **No lottery, prize draw or money prize** that depends on chance.
 - **Supply is hard-capped on-chain**; anyone can verify it.
 - **The “open box” effect only shows exactly the chosen contents** (before and after purchase the same list is shown). `validateConfig` also rejects keys such as `rarity`, `random`, `weights`, `statRange`… and stats that are not a fixed integer.
@@ -105,10 +106,10 @@ cp .env.example .env     # (scripts read environment variables; never commit .en
 npm run setup:devnet     # creates .secrets/devnet/{authority,liquidity-treasury,marketing-treasury}.json (gitignored), generates art+metadata,
                          # creates collection + 16 machines, writes deployments/devnet.json (public addresses only)
 npm run verify           # compares on-chain state with config (price, 2 wallets, limits, all boxes loaded)
-node scripts/devnet-smoke.mjs --boxes e:chuot-da,b:ho-van   # test purchase with a test wallet
+node scripts/devnet-smoke.mjs --boxes e:stone-mouse,b:striped-tiger   # test purchase with a test wallet
 ```
 
-The authority needs devnet SOL (faucets may need login/captcha: https://faucet.solana.com). The full set at real supply costs about **0.3 SOL** in fees/rent. You can deploy in parts: `--ranks e,d`, `--items-per-species 2`, and `--price-scale 0.01` (devnet testing only when SOL is scarce; blocked on mainnet).
+The authority needs devnet SOL. The 16 machines use **hidden settings** (name `GBox E Stone Mouse #$ID+1$`, URI `<base>/metadata/<species>/$ID+1$.json`), so each machine is one small account whatever its supply and the full 2,850-box set costs only about **0.05 SOL** in fees/rent. Free devnet SOL: `scripts/devnet-topup.mjs` (0tx faucet, 0.1 SOL per fresh address). The per-box images and metadata (2,850 each, ~120 MB) are not committed: they are generated at build time by `scripts/use-deployment.mjs` from the same deterministic rule. `--ranks`, `--items-per-species` and `--price-scale 0.01` (devnet testing only; blocked on mainnet) exist for partial/test deployments.
 
 **Mainnet** (`npm run setup:mainnet`) requires: a dedicated `RPC_URL`, `LIQUIDITY_WALLET`, `MARKETING_WALLET` (your wallet addresses; the script does not create keys for these two), `PUBLIC_BASE_URL` (real domain, because the metadata URL is **fixed on-chain**), and an authority with SOL. Set `"cluster": "mainnet-beta"` in config.
 
@@ -118,14 +119,13 @@ The authority needs devnet SOL (faucets may need login/captcha: https://faucet.s
 
 ## Current devnet addresses (public)
 
-See `deployments/devnet.json` (all 16 sale machines). This is a **test deployment with prices ×0.01 (E 0.001 SOL … SSS 0.2 SOL) and 2 boxes per species**, created because the faucet only gave 0.1 SOL:
+See `deployments/devnet.json` (all 16 sale machines). This is the **full configuration**: original supply (SSS 50, SS 100, S 200, A–E 500 each = 2,850 boxes) and the real prices (E 0.1 … SSS 20 SOL), with English on-chain names and `publicBaseUrl` = https://genesis-box-sale.onrender.com.
 
-- Collection: `4sgx5WHLfcKiy6kqEJcV78jP1dbroFigdavh63VBpwrR`
+- Collection: `2uKqSqiP6c3AL362mZyvALbgugsHo9wEuwMLKLjrZpS1`
 - Authority: `GftBoeEjmUR79SckEib8Zh8p7mQ6zWefR9NEDGqx6VtF`
 - Liquidity wallet (devnet): `G4ZqkQk8EcX2opmWM8ineqb1PhRMC44Y2XJG6qsD4ejF`
 - Marketing wallet (devnet): `DdtfHmRbULUP559NTiEoHv8ecqtnjWTsKPme2ncQQc9o`
-- The on-chain metadata URL points to `http://localhost:5173` (testing only). A real deployment must set `PUBLIC_BASE_URL`.
-- **The existing devnet NFT names and on-chain metadata were created before the switch to English, so their on-chain names are still Vietnamese** (e.g. `GBox E Chuột Đá #1`). The files served by the site (`/metadata/*.json`, art) are English. Only a new deployment would create English on-chain names.
+- One real-price test purchase was made on devnet (Box E · Stone Mouse #1, 0.1 SOL, split 0.09 / 0.01 verified), so that machine shows 249 left. All devnet SOL has no value.
 
 ## Still missing before a real sale
 

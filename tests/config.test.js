@@ -1,8 +1,13 @@
 // @vitest-environment node
 import { describe, it, expect } from 'vitest';
 import cfg from '../config/sale.config.json';
-import { validateConfig, solToLamports, lamportsToSol, totalSupply, maxRaisedLamports, splitPrice, phaseAmounts, supplyPerSpecies, boxContents, buildMetadata, namePrefix } from '../shared/sale.js';
-import { creatureSvg, boxSvg } from '../shared/art.js';
+import { validateConfig, solToLamports, lamportsToSol, totalSupply, maxRaisedLamports, splitPrice, phaseAmounts, supplyPerSpecies, boxContents, buildMetadata, namePrefix, ID_TOKEN } from '../shared/sale.js';
+import fs from 'node:fs';
+import path from 'node:path';
+import { boxSvg } from '../shared/art.js';
+import { variantFor, variantLabel, VARIANT_SPACE, HUES, PATTERNS, AURAS } from '../shared/variants.js';
+import { variantCardSvg } from '../shared/variantArt.js';
+import { cmKey } from '../shared/sale.js';
 
 describe('config', () => {
   it('is valid', () => expect(validateConfig(cfg)).toEqual([]));
@@ -52,7 +57,8 @@ describe('config', () => {
   });
   it('NFT name ≤ 32 bytes with the largest serial number', () => {
     for (const r of cfg.ranks) for (const sp of r.species) {
-      expect(new TextEncoder().encode(namePrefix(r, sp)).length + String(supplyPerSpecies(r)).length).toBeLessThanOrEqual(32);
+      // the Candy Machine name template is  prefix + "$ID+1$"  (the program swaps in the box number)
+      expect(new TextEncoder().encode(namePrefix(r, sp)).length + ID_TOKEN.length).toBeLessThanOrEqual(32);
     }
   });
   it('config rejects allocation ≠ 100% and phase schedule ≠ 100%', () => {
@@ -61,31 +67,83 @@ describe('config', () => {
     const b = structuredClone(cfg); b.liquidity.phases[0].pct = 50;
     expect(validateConfig(b).join()).toMatch(/phases/);
   });
-  it('metadata of each (rank, species) records the right rank/species/stats and fixed contents', () => {
-    for (const r of cfg.ranks) for (const sp of r.species) {
-      const m = buildMetadata(cfg, r, sp, 'https://x.test');
+  it('metadata of every box records the right rank/species/stats, fixed contents and its own look', () => {
+    for (const r of cfg.ranks) for (const sp of r.species) for (const serial of [1, 2, supplyPerSpecies(r)]) {
+      const m = buildMetadata(cfg, r, sp, 'https://x.test', serial);
       const at = Object.fromEntries(m.attributes.map((a) => [a.trait_type, a.value]));
       expect(at['Rank']).toBe(r.letter);
       expect(at['Species']).toBe(sp.name);
       expect(at['HP']).toBe(sp.stats.hp);
+      expect(at['Box number']).toBe(serial);
+      const v = variantFor(cmKey(r.id, sp.id), serial);
+      expect(at['Look: pattern']).toBe(v.pattern.name);
+      expect(at['Look: aura']).toBe(v.aura.name);
+      expect(at['Look: hue shift (°)']).toBe(v.hue);
+      expect(m.image).toBe(`https://x.test/art/nft/${r.id}-${sp.id}/${serial}.jpg`);
+      expect(m.name).toBe(`Genesis Box ${r.letter} · ${sp.name} #${serial}`);
       expect(m.properties.contents.length).toBe(boxContents(r, sp).length);
-      expect(JSON.stringify(m).toLowerCase()).not.toMatch(/mystery|rarity roll|loot box/);
+      expect(JSON.stringify(m).toLowerCase()).not.toMatch(/mystery|rarity|rare variant|loot box|lottery/);
     }
   });
 });
 
-describe('tranh placeholder', () => {
-  it('deterministic (same input → same image) and higher ranks are fancier', () => {
-    const size = (r) => creatureSvg(r, r.species[0]).length;
-    for (const r of cfg.ranks) expect(creatureSvg(r, r.species[0])).toBe(creatureSvg(r, r.species[0]));
-    const sizes = cfg.ranks.map(size);
-    expect(sizes[7]).toBeGreaterThan(sizes[0] * 1.5);
-    expect(sizes[5]).toBeGreaterThan(sizes[2]);
-    // decoration (element count) increases with rank
-    const count = (r) => (creatureSvg(r, r.species[0]).match(/<(path|circle|rect|ellipse)/g) || []).length;
-    expect(count(cfg.ranks[7])).toBeGreaterThan(count(cfg.ranks[4]));
-    expect(count(cfg.ranks[4])).toBeGreaterThan(count(cfg.ranks[0]));
+describe('cosmetic variants: every NFT looks different, without any chance', () => {
+  const species = cfg.ranks.flatMap((r) => r.species.map((sp) => ({ r, sp, key: cmKey(r.id, sp.id) })));
+  it('there are enough distinct looks for the largest supply per species', () => {
+    expect(VARIANT_SPACE).toBe(HUES.length * PATTERNS.length * AURAS.length);
+    for (const { r } of species) expect(supplyPerSpecies(r)).toBeLessThanOrEqual(VARIANT_SPACE);
   });
+  it('no two boxes of the same species share a look (checked for the FULL supply of all 16 species)', () => {
+    let total = 0;
+    for (const { r, key } of species) {
+      const seen = new Set();
+      for (let n = 1; n <= supplyPerSpecies(r); n++) {
+        const v = variantFor(key, n);
+        const code = `${v.hue}|${v.pattern.id}|${v.aura.id}`;
+        expect(seen.has(code), `${key} #${n} repeats a look`).toBe(false);
+        seen.add(code);
+        total++;
+      }
+    }
+    expect(total).toBe(totalSupply(cfg));
+  });
+  it('the formula is a permutation of the whole look space (provably collision-free)', () => {
+    for (const key of ['e-stone-mouse', 'sss-phoenix']) {
+      const seen = new Set();
+      for (let n = 1; n <= VARIANT_SPACE; n++) seen.add(variantFor(key, n).code);
+      expect(seen.size).toBe(VARIANT_SPACE);
+    }
+  });
+  it('deterministic: the same species + box number always gives the same look (no randomness anywhere)', () => {
+    for (const { key } of species) for (const n of [1, 2, 17]) expect(variantFor(key, n)).toEqual(variantFor(key, n));
+    const src = ['variants.js', 'variantArt.js'].map((f) => fs.readFileSync(path.join(__dirname, '../shared', f), 'utf8')).join('\n');
+    expect(src).not.toMatch(/Math\.random|crypto\.getRandom|randomUUID|Date\.now|new Date/);
+  });
+  it('the look is shown as plain description and never as a rarity', () => {
+    const label = variantLabel(variantFor('sss-phoenix', 3));
+    expect(label).toMatch(/aura/);
+    for (const v of [...PATTERNS.map((x) => x.name), ...AURAS.map((x) => x.name)]) expect(v.toLowerCase()).not.toMatch(/rare|epic|legend|mythic|common|lucky/);
+    const bad = structuredClone(cfg); bad.ranks[0].species[0].note = 'rare variant';
+    expect(validateConfig(bad).join()).toMatch(/forbidden phrase/);
+  });
+  it('the card image is a deterministic SVG that embeds the look (pattern, aura colour, hue, number)', () => {
+    const r = cfg.ranks[7]; const sp = r.species[0]; const key = cmKey(r.id, sp.id);
+    const v = variantFor(key, 7);
+    const svg = variantCardSvg({ variant: v, rank: r, href: 'x.webp', supply: 50 });
+    expect(svg).toBe(variantCardSvg({ variant: v, rank: r, href: 'x.webp', supply: 50 }));
+    expect(svg).toContain(v.aura.color);
+    expect(svg).toContain(`values="${v.hue}"`);
+    expect(svg).toContain('No. 07');
+    expect(variantCardSvg({ variant: variantFor(key, 8), rank: r, href: 'x.webp', supply: 50 })).not.toBe(svg);
+  });
+  it('16 species have their own illustration file, all different', () => {
+    const files = species.map(({ key }) => fs.readFileSync(path.join(__dirname, '../web/public/art/base', `${key}.webp`)));
+    expect(new Set(files.map((b) => b.toString('base64'))).size).toBe(16);
+    for (const f of files) expect(f.length).toBeGreaterThan(20_000);
+  });
+});
+
+describe('box art', () => {
   it('each rank has its own box', () => {
     expect(new Set(cfg.ranks.map((r) => boxSvg(r))).size).toBe(8);
   });

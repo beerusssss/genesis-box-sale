@@ -1,4 +1,4 @@
-// Đối chiếu on-chain với config: giá, ví nhận tiền, per-wallet limit, số lượng, đã nạp đủ box.
+// Checks the chain against the config: price, receiving wallets, per-wallet limit, supply, per-box name/URI template.
 // Dùng: npm run verify [-- --cluster devnet]
 import fs from 'node:fs';
 import path from 'node:path';
@@ -7,7 +7,7 @@ import { fetchCandyMachine, fetchCandyGuard } from '@metaplex-foundation/mpl-cor
 import { fetchCollection } from '@metaplex-foundation/mpl-core';
 import { loadConfig, ROOT } from './lib/config-node.mjs';
 import { makeUmi } from './lib/deploy.mjs';
-import { cmKey, splitPrice, supplyPerSpecies, solToLamports } from '../shared/sale.js';
+import { cmKey, splitPrice, supplyPerSpecies, namePrefix, ID_TOKEN } from '../shared/sale.js';
 
 const arg = (n, d) => { const i = process.argv.indexOf(`--${n}`); return i > 0 ? process.argv[i + 1] : d; };
 const cfg = loadConfig();
@@ -20,6 +20,7 @@ const scale = dep.priceScale ?? 1;
 
 let bad = 0;
 const check = (ok, msg) => { if (!ok) { bad++; console.log('  ✗', msg); } };
+if (!dep.publicBaseUrl) throw new Error('deployment has no publicBaseUrl');
 const col = await fetchCollection(umi, publicKey(dep.collection));
 console.log(`Collection ${dep.collection}: "${col.name}", minted ${col.numMinted}`);
 for (const r of cfg.ranks) for (const sp of r.species) {
@@ -32,7 +33,9 @@ for (const r of cfg.ranks) for (const sp of r.species) {
   const cg = await fetchCandyGuard(umi, publicKey(m.candyGuard));
   const before = bad;
   check(Number(cm.data.itemsAvailable) === (dep.machines[key].itemsAvailable), `${key}: itemsAvailable`);
-  check(Number(cm.itemsLoaded) === Number(cm.data.itemsAvailable), `${key}: not all boxes loaded`);
+  const hs = cm.data.hiddenSettings;
+  check(hs.__option === 'Some' && hs.value.name === `${namePrefix(r, sp)}${ID_TOKEN}`, `${key}: on-chain name template`);
+  check(hs.__option === 'Some' && hs.value.uri === `${dep.publicBaseUrl.replace(/\/$/, '')}/metadata/${key}/${ID_TOKEN}.json`, `${key}: on-chain metadata URI template`);
   const g = cg.guards;
   check(g.solPayment.__option === 'Some' && BigInt(g.solPayment.value.lamports.basisPoints) === exp.liquidity, `${key}: liquidity price share`);
   check(g.solPayment.value.destination.toString() === dep.liquidityWallet, `${key}: liquidity wallet`);

@@ -1,7 +1,0 @@
-{
-  "name": "Genesis Box",
-  "symbol": "GBOX",
-  "description": "Founder pet box of the Telegram game Hero Arena. You pick the rank and the creature species; the contents are fixed and shown in full before purchase, with no randomness. A box is an in-game item, not an investment product.",
-  "image": "http://localhost:5173/art/collection.png",
-  "external_url": "http://localhost:5173"
-}

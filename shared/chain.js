@@ -2,7 +2,7 @@
 import { generateSigner, publicKey, some, none, sol, lamports, transactionBuilder } from '@metaplex-foundation/umi';
 import { setComputeUnitLimit } from '@metaplex-foundation/mpl-toolbox';
 import { mplCandyMachine, mintV1, safeFetchAllCandyMachine, safeFetchMintCounterFromSeeds } from '@metaplex-foundation/mpl-core-candy-machine';
-import { mplCore } from '@metaplex-foundation/mpl-core';
+import { mplCore, fetchAsset } from '@metaplex-foundation/mpl-core';
 import { cmKey, getRank, getSpecies, rankPriceLamports } from './sale.js';
 
 export const usePlugins = (umi) => umi.use(mplCore()).use(mplCandyMachine());
@@ -34,10 +34,25 @@ export function buildMintTx(umi, dep, rankId, speciesId, asset = generateSigner(
   return { tx, asset };
 }
 
+/** Box number of an NFT, read from its on-chain name ("GBox E Stone Mouse #17" → 17). null if unreadable. */
+export async function readAssetSerial(umi, assetAddress) {
+  try {
+    const a = await fetchAsset(umi, publicKey(assetAddress));
+    const m = /#(\d+)\s*$/.exec(a.name);
+    return m ? Number(m[1]) : null;
+  } catch {
+    return null;
+  }
+}
+
+/** The box number the NEXT buyer of a machine receives (boxes are minted in order 1, 2, 3 …). */
+export const nextSerial = (machineState) => (machineState ? Math.min(machineState.redeemed + 1, machineState.total) : 1);
+
 export async function mintBox(umi, dep, rankId, speciesId) {
   const { tx, asset } = buildMintTx(umi, dep, rankId, speciesId);
   const res = await tx.sendAndConfirm(umi, { confirm: { commitment: 'confirmed' } });
-  return { signature: res.signature, asset: asset.publicKey.toString() };
+  const assetAddress = asset.publicKey.toString();
+  return { signature: res.signature, asset: assetAddress, serial: await readAssetSerial(umi, assetAddress) };
 }
 
 /** Reads the state of all sale machines in one RPC call. */

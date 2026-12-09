@@ -1,6 +1,8 @@
 // Shared logic for scripts, web and tests. Depends on neither Node nor the browser.
 // Concept: each RANK (E…SSS) has several creature SPECIES. The buyer picks rank + species at purchase.
 // Each (rank, species) pair is its own Candy Machine; contents are fixed, nothing is random.
+// Every NFT also gets its own cosmetic look from a fixed formula (see variants.js); no chance, no rarity.
+import { variantFor, variantLabel, serialText, VARIANT_SPACE } from './variants.js';
 
 export const LAMPORTS_PER_SOL = 1_000_000_000n;
 
@@ -58,7 +60,8 @@ const byteLen = (s) => new TextEncoder().encode(s).length;
 
 /** On-chain NFT name, e.g. "GBox SSS Golden Dragon #17" (Metaplex limit: 32 bytes). */
 export const namePrefix = (rank, sp) => `GBox ${rank.letter} ${sp.name} #`;
-export const itemNumberLength = (n) => String(n).length;
+/** Placeholder the Candy Machine replaces with the box number (1, 2, 3 …) in the NFT name and metadata URL. */
+export const ID_TOKEN = '$ID+1$';
 
 /** Fixed contents list of a box (rank + species). Used by the UI, metadata and tests. */
 export function boxContents(rank, sp) {
@@ -102,8 +105,9 @@ export function validateConfig(cfg) {
       for (const k of ['hp', 'atk', 'def', 'spd']) {
         if (!Number.isInteger(sp.stats?.[k])) errs.push(`${r.name}/${sp.name}: stat ${k} must be a single fixed number (no random range)`);
       }
-      const n = byteLen(namePrefix(r, sp)) + itemNumberLength(supplyPerSpecies(r));
-      if (n > 32) errs.push(`${r.name}/${sp.name}: NFT name is ${n} bytes (> 32)`);
+      const n = byteLen(namePrefix(r, sp)) + Math.max(ID_TOKEN.length, String(supplyPerSpecies(r)).length);
+      if (n > 32) errs.push(`${r.name}/${sp.name}: NFT name template is ${n} bytes (> 32)`);
+      if (supplyPerSpecies(r) > VARIANT_SPACE) errs.push(`${r.name}/${sp.name}: ${supplyPerSpecies(r)} boxes per species exceeds the ${VARIANT_SPACE} distinct looks, so looks could repeat`);
       for (const k of Object.keys(sp)) if (FORBIDDEN_KEYS.includes(k)) errs.push(`${sp.name}: forbidden key "${k}"`);
     }
     for (const k of Object.keys(r)) if (FORBIDDEN_KEYS.includes(k)) errs.push(`${r.name}: forbidden key "${k}" (contents must be fixed)`);
@@ -125,7 +129,7 @@ export function validateConfig(cfg) {
   if (!cfg.refund?.launchDeadline) errs.push('Missing refund.launchDeadline');
   else if (Number.isNaN(Date.parse(cfg.refund.launchDeadline))) errs.push('refund.launchDeadline is not a valid date');
   const json = JSON.stringify(cfg).toLowerCase();
-  for (const bad of ['mystery', 'loot box odds', 'drop rate']) {
+  for (const bad of ['mystery', 'loot box odds', 'drop rate', 'rare variant', 'ultra rare', 'rarity']) {
     if (json.includes(bad)) errs.push(`Config contains a forbidden phrase: ${bad}`);
   }
   return errs;
@@ -136,18 +140,22 @@ export function assertValidConfig(cfg) {
   if (errs.length) throw new Error('Invalid config:\n- ' + errs.join('\n- '));
 }
 
-/** Fixed metadata JSON for one (rank, species). All boxes in the same group share this file. */
-export function buildMetadata(cfg, rank, sp, baseUrl) {
+/** Metadata JSON of ONE box: fixed contents (rank + species) plus its cosmetic look, derived from its box number. */
+export function buildMetadata(cfg, rank, sp, baseUrl, serial) {
   const base = baseUrl.replace(/\/$/, '');
-  const image = `${base}/art/${rank.id}-${sp.id}.png`;
+  const key = cmKey(rank.id, sp.id);
+  const supply = supplyPerSpecies(rank);
+  const v = variantFor(key, serial);
+  const image = `${base}/art/nft/${key}/${serial}.jpg`;
   const p = rank.perks;
   return {
-    name: `${cfg.project.product} ${rank.letter} · ${sp.name}`,
+    name: `${cfg.project.product} ${rank.letter} · ${sp.name} #${serial}`,
     symbol: cfg.project.symbol,
     description:
       `${rank.name} – ${cfg.project.name}. Species chosen at purchase: ${sp.name}. Fixed contents, no randomness: ` +
       boxContents(rank, sp).map((c) => `${c.label}: ${c.value}`).join('; ') +
-      `. An in-game item, not an investment product; no profit is promised.`,
+      `. Cosmetic look of this box (fixed by its box number, anyone can compute it in advance): ${variantLabel(v)}. ` +
+      `Looks are purely visual and change no stats or perks. An in-game item, not an investment product; no profit is promised.`,
     image,
     external_url: base,
     attributes: [
@@ -163,13 +171,19 @@ export function buildMetadata(cfg, rank, sp, baseUrl) {
       { trait_type: 'Marketplace fee discount (%)', value: p.marketFeeDiscountPct },
       { trait_type: 'Extra build slots', value: p.extraBuildSlots },
       ...(p.title ? [{ trait_type: 'Title', value: p.title }] : []),
+      { trait_type: 'Box number', value: serial },
+      { trait_type: 'Look: pattern', value: v.pattern.name },
+      { trait_type: 'Look: aura', value: v.aura.name },
+      { trait_type: 'Look: hue shift (°)', value: v.hue },
       { trait_type: 'Contents', value: 'Fixed' },
     ],
     properties: {
       category: 'image',
-      files: [{ uri: image, type: 'image/png' }],
+      files: [{ uri: image, type: 'image/jpeg' }],
       rank: rank.id,
       species: sp.id,
+      serial,
+      look: v.code,
       contents: boxContents(rank, sp).map((c) => ({ label: c.label, value: c.value })),
     },
   };

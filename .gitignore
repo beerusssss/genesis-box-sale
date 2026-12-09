@@ -14,3 +14,6 @@ screenshots-preview/
 tools-preview/
 deployments/localnet.json
 .sell-demo*.mjs
+web/public/art/nft/
+web/public/metadata/
+web/public/art/collection.jpg

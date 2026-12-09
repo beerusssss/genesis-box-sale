@@ -1,11 +1,12 @@
 // Tạo bộ sưu tập + mọi máy bán (Core Candy Machine) + guard, theo config. Chạy được trên localnet/devnet/mainnet.
 import { generateSigner, publicKey, some, none, lamports, sol, transactionBuilder, createSignerFromKeypair, signerIdentity, dateTime } from '@metaplex-foundation/umi';
 import { createUmi } from '@metaplex-foundation/umi-bundle-defaults';
+import { createHash } from 'node:crypto';
 import { createCollection } from '@metaplex-foundation/mpl-core';
-import { create, addConfigLines, fetchCandyMachine, fetchCandyGuard } from '@metaplex-foundation/mpl-core-candy-machine';
+import { create, fetchCandyMachine, fetchCandyGuard } from '@metaplex-foundation/mpl-core-candy-machine';
 import { setComputeUnitLimit } from '@metaplex-foundation/mpl-toolbox';
 import { usePlugins } from '../../shared/chain.js';
-import { assertValidConfig, cmKey, namePrefix, itemNumberLength, supplyPerSpecies, splitPrice } from '../../shared/sale.js';
+import { assertValidConfig, cmKey, namePrefix, ID_TOKEN, supplyPerSpecies, splitPrice } from '../../shared/sale.js';
 
 export function makeUmi(rpcUrl, secretKey) {
   const umi = usePlugins(createUmi(rpcUrl, { commitment: 'confirmed' }));
@@ -95,12 +96,12 @@ export async function deploySale({ umi, cfg, liquidityWallet, marketingWallet, b
           itemsAvailable: items,
           authority: umi.identity.publicKey,
           isMutable: false,
-          configLineSettings: some({
-            prefixName: namePrefix(rank, sp),
-            nameLength: itemNumberLength(items),
-            prefixUri: `${base}/metadata/${rank.id}-${sp.id}.json`,
-            uriLength: 0,
-            isSequential: true,
+          // Hidden settings: ONE small account per machine, however many boxes it sells. The program replaces
+          // $ID+1$ with the box number (1, 2, 3 …) when it mints, so every NFT gets its own name and metadata URL.
+          hiddenSettings: some({
+            name: `${namePrefix(rank, sp)}${ID_TOKEN}`,
+            uri: `${base}/metadata/${rank.id}-${sp.id}/${ID_TOKEN}.json`,
+            hash: createHash('sha256').update(`genesis-box:${key}`).digest(),
           }),
           guards,
         });
@@ -126,24 +127,8 @@ export async function deploySale({ umi, cfg, liquidityWallet, marketingWallet, b
         const { findCandyGuardPda } = await import('@metaplex-foundation/mpl-core-candy-machine');
         m.candyGuard = findCandyGuardPda(umi, { base: publicKey(m.candyMachine) })[0].toString();
       }
-      // nạp config line (chia nhóm)
-      const cm = await fetchCandyMachine(umi, publicKey(m.candyMachine));
-      let loaded = Number(cm.itemsLoaded);
-      const pad = itemNumberLength(items);
-      const CHUNK = 40;
-      while (loaded < items) {
-        const lines = [];
-        for (let i = loaded; i < Math.min(items, loaded + CHUNK); i++) lines.push({ name: String(i + 1).padStart(pad, '0'), uri: '' });
-        await send(
-          transactionBuilder().add(setComputeUnitLimit(umi, { units: 400_000 })).add(addConfigLines(umi, { candyMachine: publicKey(m.candyMachine), index: loaded, configLines: lines })),
-          umi,
-          `load ${key} from ${loaded}`,
-          log,
-        );
-        loaded += lines.length;
-      }
       m.done = true;
-      log(`✔ ${key}: ${items} box · ${m.candyMachine}`);
+      log(`✔ ${key}: ${items} boxes · ${m.candyMachine}`);
       onProgress?.(dep);
     }
   }
