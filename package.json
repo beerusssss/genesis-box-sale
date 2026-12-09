@@ -10,7 +10,7 @@
   "scripts": {
     "art": "node scripts/generate-art.mjs",
     "dev": "node scripts/use-deployment.mjs && vite",
-    "build": "node scripts/use-deployment.mjs && vite build",
+    "build": "node scripts/use-deployment.mjs && vite build && node scripts/spa-fallback.mjs",
     "preview": "vite preview --host",
     "validator": "node scripts/start-validator.mjs",
     "setup:local": "node scripts/setup-sale.mjs --cluster localnet --fund",
