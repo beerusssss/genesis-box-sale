@@ -1,0 +1,106 @@
+{
+  "name": "Genesis Box SS · Qilin",
+  "symbol": "GBOX",
+  "description": "Box SS – Hero Arena. Species chosen at purchase: Qilin. Fixed contents, no randomness: Pet: Qilin (Defender class), rank SS; Base stats (fixed): HP 630 · ATK 36 · DEF 54 · SPD 36; Signature skill: Sacred horn: a shield absorbs damage at the start of the battle.; Exclusive skin: “Founder – Rank SS” skin; Early access: Wave 1 (wave 1 is the earliest); Marketplace fee discount: 30% off the marketplace fee for in-game trades; Extra build slots: +3 character build save slots; Title: “Founder Legendary Beast” shown in game. An in-game item, not an investment product; no profit is promised.",
+  "image": "http://localhost:5173/art/ss-ky-lan.png",
+  "external_url": "http://localhost:5173",
+  "attributes": [
+    {
+      "trait_type": "Rank",
+      "value": "SS"
+    },
+    {
+      "trait_type": "Species",
+      "value": "Qilin"
+    },
+    {
+      "trait_type": "Class",
+      "value": "Defender"
+    },
+    {
+      "trait_type": "HP",
+      "value": 630
+    },
+    {
+      "trait_type": "ATK",
+      "value": 36
+    },
+    {
+      "trait_type": "DEF",
+      "value": 54
+    },
+    {
+      "trait_type": "SPD",
+      "value": 36
+    },
+    {
+      "trait_type": "Skin",
+      "value": "“Founder – Rank SS” skin"
+    },
+    {
+      "trait_type": "Early access wave",
+      "value": 1
+    },
+    {
+      "trait_type": "Marketplace fee discount (%)",
+      "value": 30
+    },
+    {
+      "trait_type": "Extra build slots",
+      "value": 3
+    },
+    {
+      "trait_type": "Title",
+      "value": "Founder Legendary Beast"
+    },
+    {
+      "trait_type": "Contents",
+      "value": "Fixed"
+    }
+  ],
+  "properties": {
+    "category": "image",
+    "files": [
+      {
+        "uri": "http://localhost:5173/art/ss-ky-lan.png",
+        "type": "image/png"
+      }
+    ],
+    "rank": "ss",
+    "species": "ky-lan",
+    "contents": [
+      {
+        "label": "Pet",
+        "value": "Qilin (Defender class), rank SS"
+      },
+      {
+        "label": "Base stats (fixed)",
+        "value": "HP 630 · ATK 36 · DEF 54 · SPD 36"
+      },
+      {
+        "label": "Signature skill",
+        "value": "Sacred horn: a shield absorbs damage at the start of the battle."
+      },
+      {
+        "label": "Exclusive skin",
+        "value": "“Founder – Rank SS” skin"
+      },
+      {
+        "label": "Early access",
+        "value": "Wave 1 (wave 1 is the earliest)"
+      },
+      {
+        "label": "Marketplace fee discount",
+        "value": "30% off the marketplace fee for in-game trades"
+      },
+      {
+        "label": "Extra build slots",
+        "value": "+3 character build save slots"
+      },
+      {
+        "label": "Title",
+        "value": "“Founder Legendary Beast” shown in game"
+      }
+    ]
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "name": "Genesis Box A · Moon Deer",
+  "symbol": "GBOX",
+  "description": "Box A – Hero Arena. Species chosen at purchase: Moon Deer. Fixed contents, no randomness: Pet: Moon Deer (Mage class), rank A; Base stats (fixed): HP 234 · ATK 36 · DEF 16 · SPD 26; Signature skill: Moonlight: restores a little HP to the owner every 2 turns.; Exclusive skin: “Founder – Rank A” skin; Early access: Wave 2 (wave 1 is the earliest); Marketplace fee discount: 20% off the marketplace fee for in-game trades; Extra build slots: +2 character build save slots. An in-game item, not an investment product; no profit is promised.",
+  "image": "http://localhost:5173/art/a-huou-nguyet.png",
+  "external_url": "http://localhost:5173",
+  "attributes": [
+    {
+      "trait_type": "Rank",
+      "value": "A"
+    },
+    {
+      "trait_type": "Species",
+      "value": "Moon Deer"
+    },
+    {
+      "trait_type": "Class",
+      "value": "Mage"
+    },
+    {
+      "trait_type": "HP",
+      "value": 234
+    },
+    {
+      "trait_type": "ATK",
+      "value": 36
+    },
+    {
+      "trait_type": "DEF",
+      "value": 16
+    },
+    {
+      "trait_type": "SPD",
+      "value": 26
+    },
+    {
+      "trait_type": "Skin",
+      "value": "“Founder – Rank A” skin"
+    },
+    {
+      "trait_type": "Early access wave",
+      "value": 2
+    },
+    {
+      "trait_type": "Marketplace fee discount (%)",
+      "value": 20
+    },
+    {
+      "trait_type": "Extra build slots",
+      "value": 2
+    },
+    {
+      "trait_type": "Contents",
+      "value": "Fixed"
+    }
+  ],
+  "properties": {
+    "category": "image",
+    "files": [
+      {
+        "uri": "http://localhost:5173/art/a-huou-nguyet.png",
+        "type": "image/png"
+      }
+    ],
+    "rank": "a",
+    "species": "huou-nguyet",
+    "contents": [
+      {
+        "label": "Pet",
+        "value": "Moon Deer (Mage class), rank A"
+      },
+      {
+        "label": "Base stats (fixed)",
+        "value": "HP 234 · ATK 36 · DEF 16 · SPD 26"
+      },
+      {
+        "label": "Signature skill",
+        "value": "Moonlight: restores a little HP to the owner every 2 turns."
+      },
+      {
+        "label": "Exclusive skin",
+        "value": "“Founder – Rank A” skin"
+      },
+      {
+        "label": "Early access",
+        "value": "Wave 2 (wave 1 is the earliest)"
+      },
+      {
+        "label": "Marketplace fee discount",
+        "value": "20% off the marketplace fee for in-game trades"
+      },
+      {
+        "label": "Extra build slots",
+        "value": "+2 character build save slots"
+      }
+    ]
+  }
+}

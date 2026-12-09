@@ -1,0 +1,53 @@
+{
+  "name": "genesis-pass-sale",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Genesis Box sale site (fixed-content NFT) on Solana for the Hero Arena game",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "art": "node scripts/generate-art.mjs",
+    "dev": "node scripts/use-deployment.mjs && vite",
+    "build": "node scripts/use-deployment.mjs && vite build",
+    "preview": "vite preview --host",
+    "validator": "node scripts/start-validator.mjs",
+    "setup:local": "node scripts/setup-sale.mjs --cluster localnet --fund",
+    "setup:devnet": "node scripts/setup-sale.mjs --cluster devnet",
+    "setup:mainnet": "node scripts/setup-sale.mjs --cluster mainnet-beta",
+    "verify": "node scripts/verify-deployment.mjs",
+    "test": "vitest run",
+    "test:unit": "vitest run tests/config.test.js tests/ui.test.jsx",
+    "test:chain": "vitest run tests/chain.test.js"
+  },
+  "dependencies": {
+    "@metaplex-foundation/mpl-core": "^1.10.0",
+    "@metaplex-foundation/mpl-core-candy-machine": "^0.3.0",
+    "@metaplex-foundation/mpl-toolbox": "^0.12.0",
+    "@metaplex-foundation/umi": "^1.6.0",
+    "@metaplex-foundation/umi-bundle-defaults": "^1.6.0",
+    "@metaplex-foundation/umi-signer-wallet-adapters": "^1.6.0",
+    "@solana/wallet-adapter-base": "^0.9.28",
+    "@solana/wallet-adapter-phantom": "^0.9.30",
+    "@solana/wallet-adapter-react": "^0.15.40",
+    "@solana/wallet-adapter-react-ui": "^0.9.40",
+    "@solana/wallet-adapter-solflare": "^0.6.34",
+    "@solana/web3.js": "^1.99.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.7"
+  },
+  "devDependencies": {
+    "@metaplex-foundation/umi-uploader-irys": "^1.6.0",
+    "@metaplex-foundation/umi-web3js-adapters": "^1.6.0",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.14",
+    "@vitejs/plugin-react": "^6.3.1",
+    "jsdom": "^31.0.1",
+    "sharp": "^0.35.6",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
+  }
+}

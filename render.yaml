@@ -1,0 +1,26 @@
+# Render Blueprint: static site (Vite), no backend needed.
+# Before deploying: run `npm run setup:devnet` (or setup:mainnet) to get deployments/<cluster>.json (public addresses only), then commit that file.
+services:
+  - type: web
+    name: genesis-box-sale
+    runtime: static
+    buildCommand: npm ci --include=dev && npm run build
+    staticPublishPath: dist
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    headers:
+      - path: /metadata/*
+        name: Access-Control-Allow-Origin
+        value: "*"
+      - path: /art/*
+        name: Access-Control-Allow-Origin
+        value: "*"
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: CLUSTER            # devnet | mainnet-beta
+        value: devnet
+      - key: VITE_RPC_URL       # Dedicated RPC (Helius/QuickNode…); do NOT use the public RPC for mainnet
+        sync: false

@@ -1,0 +1,106 @@
+{
+  "name": "Genesis Box SSS · Golden Dragon",
+  "symbol": "GBOX",
+  "description": "Box SSS – Hero Arena. Species chosen at purchase: Golden Dragon. Fixed contents, no randomness: Pet: Golden Dragon (Swordsman class), rank SSS; Base stats (fixed): HP 660 · ATK 72 · DEF 54 · SPD 60; Signature skill: Dragon might: reduces damage taken and increases damage dealt.; Exclusive skin: “Founder – Rank SSS” skin; Early access: Wave 1 (wave 1 is the earliest); Marketplace fee discount: 40% off the marketplace fee for in-game trades; Extra build slots: +3 character build save slots; Title: “Founder Divine Beast” shown in game. An in-game item, not an investment product; no profit is promised.",
+  "image": "http://localhost:5173/art/sss-rong-vang.png",
+  "external_url": "http://localhost:5173",
+  "attributes": [
+    {
+      "trait_type": "Rank",
+      "value": "SSS"
+    },
+    {
+      "trait_type": "Species",
+      "value": "Golden Dragon"
+    },
+    {
+      "trait_type": "Class",
+      "value": "Swordsman"
+    },
+    {
+      "trait_type": "HP",
+      "value": 660
+    },
+    {
+      "trait_type": "ATK",
+      "value": 72
+    },
+    {
+      "trait_type": "DEF",
+      "value": 54
+    },
+    {
+      "trait_type": "SPD",
+      "value": 60
+    },
+    {
+      "trait_type": "Skin",
+      "value": "“Founder – Rank SSS” skin"
+    },
+    {
+      "trait_type": "Early access wave",
+      "value": 1
+    },
+    {
+      "trait_type": "Marketplace fee discount (%)",
+      "value": 40
+    },
+    {
+      "trait_type": "Extra build slots",
+      "value": 3
+    },
+    {
+      "trait_type": "Title",
+      "value": "Founder Divine Beast"
+    },
+    {
+      "trait_type": "Contents",
+      "value": "Fixed"
+    }
+  ],
+  "properties": {
+    "category": "image",
+    "files": [
+      {
+        "uri": "http://localhost:5173/art/sss-rong-vang.png",
+        "type": "image/png"
+      }
+    ],
+    "rank": "sss",
+    "species": "rong-vang",
+    "contents": [
+      {
+        "label": "Pet",
+        "value": "Golden Dragon (Swordsman class), rank SSS"
+      },
+      {
+        "label": "Base stats (fixed)",
+        "value": "HP 660 · ATK 72 · DEF 54 · SPD 60"
+      },
+      {
+        "label": "Signature skill",
+        "value": "Dragon might: reduces damage taken and increases damage dealt."
+      },
+      {
+        "label": "Exclusive skin",
+        "value": "“Founder – Rank SSS” skin"
+      },
+      {
+        "label": "Early access",
+        "value": "Wave 1 (wave 1 is the earliest)"
+      },
+      {
+        "label": "Marketplace fee discount",
+        "value": "40% off the marketplace fee for in-game trades"
+      },
+      {
+        "label": "Extra build slots",
+        "value": "+3 character build save slots"
+      },
+      {
+        "label": "Title",
+        "value": "“Founder Divine Beast” shown in game"
+      }
+    ]
+  }
+}

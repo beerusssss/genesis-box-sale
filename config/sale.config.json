@@ -1,0 +1,438 @@
+{
+  "project": {
+    "name": "Hero Arena",
+    "product": "Genesis Box",
+    "symbol": "GBOX",
+    "description": "Founder pet box of the Telegram game Hero Arena. You pick the rank and the creature species; the contents are fixed and shown in full before purchase, with no randomness. A box is an in-game item, not an investment product.",
+    "contactEmail": "support@example.com",
+    "contactTelegram": "@your_support_bot"
+  },
+  "cluster": "devnet",
+  "sale": {
+    "startDate": null,
+    "endDate": null
+  },
+  "refund": {
+    "launchDeadline": "2027-06-30T23:59:59+10:00",
+    "windowDays": 30,
+    "refundPct": 100,
+    "marketingHeldUntilLaunch": true,
+    "liquidityHeldUntilLaunch": true
+  },
+  "allocation": {
+    "marketingPct": 10,
+    "liquidityPct": 90,
+    "marketingLabel": "Marketing & community",
+    "liquidityLabel": "Liquidity (token/SOL pair), added in phases"
+  },
+  "liquidity": {
+    "lpLocked": true,
+    "lockMonths": 12,
+    "lockDurationNote": "The LP tokens of each phase are locked for 12 months from the day liquidity is added. A verification link for each lock will be published per phase.",
+    "holdUntilLaunchOrRefundEnds": true,
+    "phases": [
+      {
+        "id": "p1",
+        "label": "Phase 1",
+        "when": "Game launch day",
+        "offsetDays": 0,
+        "pct": 40,
+        "lockLink": ""
+      },
+      {
+        "id": "p2",
+        "label": "Phase 2",
+        "when": "Launch + 30 days",
+        "offsetDays": 30,
+        "pct": 25,
+        "lockLink": ""
+      },
+      {
+        "id": "p3",
+        "label": "Phase 3",
+        "when": "Launch + 90 days",
+        "offsetDays": 90,
+        "pct": 20,
+        "lockLink": ""
+      },
+      {
+        "id": "p4",
+        "label": "Phase 4",
+        "when": "Launch + 180 days",
+        "offsetDays": 180,
+        "pct": 15,
+        "lockLink": ""
+      }
+    ]
+  },
+  "ranks": [
+    {
+      "id": "e",
+      "letter": "E",
+      "name": "Box E",
+      "priceSol": 0.1,
+      "supply": 500,
+      "perWalletLimit": 2,
+      "color": "#9aa3ad",
+      "perks": {
+        "earlyAccessWave": 4,
+        "marketFeeDiscountPct": 5,
+        "extraBuildSlots": 0,
+        "title": null,
+        "skin": "“Founder – Rank E” skin"
+      },
+      "species": [
+        {
+          "id": "chuot-da",
+          "name": "Stone Mouse",
+          "element": "Defender",
+          "elementIcon": "🛡️",
+          "kind": "mouse",
+          "skill": "Rolls into a stone ball, reducing damage taken on the next turn.",
+          "stats": {
+            "hp": 140,
+            "atk": 8,
+            "def": 12,
+            "spd": 8
+          }
+        },
+        {
+          "id": "tho-la",
+          "name": "Leaf Rabbit",
+          "element": "Archer",
+          "elementIcon": "🏹",
+          "kind": "rabbit",
+          "skill": "Dodge hop: improved dodging on the first turn.",
+          "stats": {
+            "hp": 95,
+            "atk": 11,
+            "def": 7,
+            "spd": 14
+          }
+        }
+      ]
+    },
+    {
+      "id": "d",
+      "letter": "D",
+      "name": "Box D",
+      "priceSol": 0.2,
+      "supply": 500,
+      "perWalletLimit": 2,
+      "color": "#6fbf73",
+      "perks": {
+        "earlyAccessWave": 4,
+        "marketFeeDiscountPct": 8,
+        "extraBuildSlots": 0,
+        "title": null,
+        "skin": "“Founder – Rank D” skin"
+      },
+      "species": [
+        {
+          "id": "cao-lam",
+          "name": "Blue Fox",
+          "element": "Mage",
+          "elementIcon": "🔮",
+          "kind": "fox",
+          "skill": "Illusion fire: the first spell each battle ignores extra armor.",
+          "stats": {
+            "hp": 113,
+            "atk": 18,
+            "def": 8,
+            "spd": 13
+          }
+        },
+        {
+          "id": "rua-dong",
+          "name": "Bronze Turtle",
+          "element": "Defender",
+          "elementIcon": "🛡️",
+          "kind": "turtle",
+          "skill": "Bronze shell: reduces physical damage taken.",
+          "stats": {
+            "hp": 175,
+            "atk": 10,
+            "def": 15,
+            "spd": 10
+          }
+        }
+      ]
+    },
+    {
+      "id": "c",
+      "letter": "C",
+      "name": "Box C",
+      "priceSol": 0.5,
+      "supply": 500,
+      "perWalletLimit": 2,
+      "color": "#4aa3df",
+      "perks": {
+        "earlyAccessWave": 3,
+        "marketFeeDiscountPct": 10,
+        "extraBuildSlots": 1,
+        "title": null,
+        "skin": "“Founder – Rank C” skin"
+      },
+      "species": [
+        {
+          "id": "soi-xam",
+          "name": "Grey Wolf",
+          "element": "Swordsman",
+          "elementIcon": "⚔️",
+          "kind": "wolf",
+          "skill": "Wolf howl: increases the owner's physical damage for 2 turns.",
+          "stats": {
+            "hp": 176,
+            "atk": 19,
+            "def": 14,
+            "spd": 16
+          }
+        },
+        {
+          "id": "cu-dem",
+          "name": "Night Owl",
+          "element": "Archer",
+          "elementIcon": "🏹",
+          "kind": "owl",
+          "skill": "Night eyes: increases the owner's critical-hit rate.",
+          "stats": {
+            "hp": 152,
+            "atk": 18,
+            "def": 11,
+            "spd": 22
+          }
+        }
+      ]
+    },
+    {
+      "id": "b",
+      "letter": "B",
+      "name": "Box B",
+      "priceSol": 1,
+      "supply": 500,
+      "perWalletLimit": 1,
+      "color": "#8e6fe0",
+      "perks": {
+        "earlyAccessWave": 3,
+        "marketFeeDiscountPct": 15,
+        "extraBuildSlots": 1,
+        "title": null,
+        "skin": "“Founder – Rank B” skin"
+      },
+      "species": [
+        {
+          "id": "ho-van",
+          "name": "Striped Tiger",
+          "element": "Swordsman",
+          "elementIcon": "⚔️",
+          "kind": "tiger",
+          "skill": "Pounce: the first strike deals extra damage.",
+          "stats": {
+            "hp": 220,
+            "atk": 24,
+            "def": 18,
+            "spd": 20
+          }
+        },
+        {
+          "id": "gau-giap",
+          "name": "Armored Bear",
+          "element": "Defender",
+          "elementIcon": "🛡️",
+          "kind": "bear",
+          "skill": "Armored hide: restores a little HP whenever hit by a critical strike.",
+          "stats": {
+            "hp": 280,
+            "atk": 16,
+            "def": 24,
+            "spd": 16
+          }
+        }
+      ]
+    },
+    {
+      "id": "a",
+      "letter": "A",
+      "name": "Box A",
+      "priceSol": 2,
+      "supply": 500,
+      "perWalletLimit": 1,
+      "color": "#e0a23a",
+      "perks": {
+        "earlyAccessWave": 2,
+        "marketFeeDiscountPct": 20,
+        "extraBuildSlots": 2,
+        "title": null,
+        "skin": "“Founder – Rank A” skin"
+      },
+      "species": [
+        {
+          "id": "su-tu-lua",
+          "name": "Fire Lion",
+          "element": "Swordsman",
+          "elementIcon": "⚔️",
+          "kind": "lion",
+          "skill": "Flame mane: burns the enemy when attacked.",
+          "stats": {
+            "hp": 286,
+            "atk": 31,
+            "def": 23,
+            "spd": 26
+          }
+        },
+        {
+          "id": "huou-nguyet",
+          "name": "Moon Deer",
+          "element": "Mage",
+          "elementIcon": "🔮",
+          "kind": "deer",
+          "skill": "Moonlight: restores a little HP to the owner every 2 turns.",
+          "stats": {
+            "hp": 234,
+            "atk": 36,
+            "def": 16,
+            "spd": 26
+          }
+        }
+      ]
+    },
+    {
+      "id": "s",
+      "letter": "S",
+      "name": "Box S",
+      "priceSol": 5,
+      "supply": 200,
+      "perWalletLimit": 1,
+      "color": "#e0533d",
+      "perks": {
+        "earlyAccessWave": 2,
+        "marketFeeDiscountPct": 25,
+        "extraBuildSlots": 2,
+        "title": "Founder Rare Beast",
+        "skin": "“Founder – Rank S” skin"
+      },
+      "species": [
+        {
+          "id": "rong-con",
+          "name": "Baby Dragon",
+          "element": "Mage",
+          "elementIcon": "🔮",
+          "kind": "dragon",
+          "skill": "Dragon breath: the first spell each battle deals extra damage.",
+          "stats": {
+            "hp": 306,
+            "atk": 48,
+            "def": 20,
+            "spd": 34
+          }
+        },
+        {
+          "id": "chim-lua",
+          "name": "Fire Bird",
+          "element": "Archer",
+          "elementIcon": "🏹",
+          "kind": "bird",
+          "skill": "Flame wings: increases the owner's speed for the first 3 turns.",
+          "stats": {
+            "hp": 323,
+            "atk": 37,
+            "def": 24,
+            "spd": 48
+          }
+        }
+      ]
+    },
+    {
+      "id": "ss",
+      "letter": "SS",
+      "name": "Box SS",
+      "priceSol": 10,
+      "supply": 100,
+      "perWalletLimit": 1,
+      "color": "#d94fa8",
+      "perks": {
+        "earlyAccessWave": 1,
+        "marketFeeDiscountPct": 30,
+        "extraBuildSlots": 3,
+        "title": "Founder Legendary Beast",
+        "skin": "“Founder – Rank SS” skin"
+      },
+      "species": [
+        {
+          "id": "cuu-vi-ho",
+          "name": "Nine-Tailed Fox",
+          "element": "Mage",
+          "elementIcon": "🔮",
+          "kind": "nine",
+          "skill": "Nine tails: each turn one tail deals a small amount of magic damage.",
+          "stats": {
+            "hp": 405,
+            "atk": 63,
+            "def": 27,
+            "spd": 45
+          }
+        },
+        {
+          "id": "ky-lan",
+          "name": "Qilin",
+          "element": "Defender",
+          "elementIcon": "🛡️",
+          "kind": "unicorn",
+          "skill": "Sacred horn: a shield absorbs damage at the start of the battle.",
+          "stats": {
+            "hp": 630,
+            "atk": 36,
+            "def": 54,
+            "spd": 36
+          }
+        }
+      ]
+    },
+    {
+      "id": "sss",
+      "letter": "SSS",
+      "name": "Box SSS",
+      "priceSol": 20,
+      "supply": 50,
+      "perWalletLimit": 1,
+      "color": "#f5c542",
+      "perks": {
+        "earlyAccessWave": 1,
+        "marketFeeDiscountPct": 40,
+        "extraBuildSlots": 3,
+        "title": "Founder Divine Beast",
+        "skin": "“Founder – Rank SSS” skin"
+      },
+      "species": [
+        {
+          "id": "rong-vang",
+          "name": "Golden Dragon",
+          "element": "Swordsman",
+          "elementIcon": "⚔️",
+          "kind": "godragon",
+          "skill": "Dragon might: reduces damage taken and increases damage dealt.",
+          "stats": {
+            "hp": 660,
+            "atk": 72,
+            "def": 54,
+            "spd": 60
+          }
+        },
+        {
+          "id": "phuong-hoang",
+          "name": "Phoenix",
+          "element": "Mage",
+          "elementIcon": "🔮",
+          "kind": "phoenix",
+          "skill": "Rebirth: revives once per battle with part of its HP.",
+          "stats": {
+            "hp": 540,
+            "atk": 84,
+            "def": 36,
+            "spd": 60
+          }
+        }
+      ]
+    }
+  ]
+}

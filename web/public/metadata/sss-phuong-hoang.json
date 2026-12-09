@@ -1,0 +1,106 @@
+{
+  "name": "Genesis Box SSS · Phoenix",
+  "symbol": "GBOX",
+  "description": "Box SSS – Hero Arena. Species chosen at purchase: Phoenix. Fixed contents, no randomness: Pet: Phoenix (Mage class), rank SSS; Base stats (fixed): HP 540 · ATK 84 · DEF 36 · SPD 60; Signature skill: Rebirth: revives once per battle with part of its HP.; Exclusive skin: “Founder – Rank SSS” skin; Early access: Wave 1 (wave 1 is the earliest); Marketplace fee discount: 40% off the marketplace fee for in-game trades; Extra build slots: +3 character build save slots; Title: “Founder Divine Beast” shown in game. An in-game item, not an investment product; no profit is promised.",
+  "image": "http://localhost:5173/art/sss-phuong-hoang.png",
+  "external_url": "http://localhost:5173",
+  "attributes": [
+    {
+      "trait_type": "Rank",
+      "value": "SSS"
+    },
+    {
+      "trait_type": "Species",
+      "value": "Phoenix"
+    },
+    {
+      "trait_type": "Class",
+      "value": "Mage"
+    },
+    {
+      "trait_type": "HP",
+      "value": 540
+    },
+    {
+      "trait_type": "ATK",
+      "value": 84
+    },
+    {
+      "trait_type": "DEF",
+      "value": 36
+    },
+    {
+      "trait_type": "SPD",
+      "value": 60
+    },
+    {
+      "trait_type": "Skin",
+      "value": "“Founder – Rank SSS” skin"
+    },
+    {
+      "trait_type": "Early access wave",
+      "value": 1
+    },
+    {
+      "trait_type": "Marketplace fee discount (%)",
+      "value": 40
+    },
+    {
+      "trait_type": "Extra build slots",
+      "value": 3
+    },
+    {
+      "trait_type": "Title",
+      "value": "Founder Divine Beast"
+    },
+    {
+      "trait_type": "Contents",
+      "value": "Fixed"
+    }
+  ],
+  "properties": {
+    "category": "image",
+    "files": [
+      {
+        "uri": "http://localhost:5173/art/sss-phuong-hoang.png",
+        "type": "image/png"
+      }
+    ],
+    "rank": "sss",
+    "species": "phuong-hoang",
+    "contents": [
+      {
+        "label": "Pet",
+        "value": "Phoenix (Mage class), rank SSS"
+      },
+      {
+        "label": "Base stats (fixed)",
+        "value": "HP 540 · ATK 84 · DEF 36 · SPD 60"
+      },
+      {
+        "label": "Signature skill",
+        "value": "Rebirth: revives once per battle with part of its HP."
+      },
+      {
+        "label": "Exclusive skin",
+        "value": "“Founder – Rank SSS” skin"
+      },
+      {
+        "label": "Early access",
+        "value": "Wave 1 (wave 1 is the earliest)"
+      },
+      {
+        "label": "Marketplace fee discount",
+        "value": "40% off the marketplace fee for in-game trades"
+      },
+      {
+        "label": "Extra build slots",
+        "value": "+3 character build save slots"
+      },
+      {
+        "label": "Title",
+        "value": "“Founder Divine Beast” shown in game"
+      }
+    ]
+  }
+}

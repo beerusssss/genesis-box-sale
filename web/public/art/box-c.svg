@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="Box C">
+<ellipse cx="100" cy="182" rx="70" ry="9" fill="#000" opacity=".35"/>
+<rect x="40" y="95" width="120" height="80" rx="8" fill="#4aa3df"/><rect x="40" y="95" width="120" height="80" rx="8" fill="#000" opacity=".18"/>
+<rect x="92" y="95" width="16" height="80" fill="#ffd54a" opacity=".9"/>
+<g style="transform-origin:40px 95px;transform:none;transition:transform .7s">
+<rect x="34" y="70" width="132" height="30" rx="8" fill="#4aa3df"/><rect x="92" y="70" width="16" height="30" fill="#ffd54a"/></g>
+
+<text x="100" y="150" text-anchor="middle" font-family="Noto Sans, DejaVu Sans, sans-serif" font-weight="800" font-size="30" fill="#fff" opacity=".95">C</text></svg>

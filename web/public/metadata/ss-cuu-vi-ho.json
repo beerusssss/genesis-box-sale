@@ -1,0 +1,106 @@
+{
+  "name": "Genesis Box SS · Nine-Tailed Fox",
+  "symbol": "GBOX",
+  "description": "Box SS – Hero Arena. Species chosen at purchase: Nine-Tailed Fox. Fixed contents, no randomness: Pet: Nine-Tailed Fox (Mage class), rank SS; Base stats (fixed): HP 405 · ATK 63 · DEF 27 · SPD 45; Signature skill: Nine tails: each turn one tail deals a small amount of magic damage.; Exclusive skin: “Founder – Rank SS” skin; Early access: Wave 1 (wave 1 is the earliest); Marketplace fee discount: 30% off the marketplace fee for in-game trades; Extra build slots: +3 character build save slots; Title: “Founder Legendary Beast” shown in game. An in-game item, not an investment product; no profit is promised.",
+  "image": "http://localhost:5173/art/ss-cuu-vi-ho.png",
+  "external_url": "http://localhost:5173",
+  "attributes": [
+    {
+      "trait_type": "Rank",
+      "value": "SS"
+    },
+    {
+      "trait_type": "Species",
+      "value": "Nine-Tailed Fox"
+    },
+    {
+      "trait_type": "Class",
+      "value": "Mage"
+    },
+    {
+      "trait_type": "HP",
+      "value": 405
+    },
+    {
+      "trait_type": "ATK",
+      "value": 63
+    },
+    {
+      "trait_type": "DEF",
+      "value": 27
+    },
+    {
+      "trait_type": "SPD",
+      "value": 45
+    },
+    {
+      "trait_type": "Skin",
+      "value": "“Founder – Rank SS” skin"
+    },
+    {
+      "trait_type": "Early access wave",
+      "value": 1
+    },
+    {
+      "trait_type": "Marketplace fee discount (%)",
+      "value": 30
+    },
+    {
+      "trait_type": "Extra build slots",
+      "value": 3
+    },
+    {
+      "trait_type": "Title",
+      "value": "Founder Legendary Beast"
+    },
+    {
+      "trait_type": "Contents",
+      "value": "Fixed"
+    }
+  ],
+  "properties": {
+    "category": "image",
+    "files": [
+      {
+        "uri": "http://localhost:5173/art/ss-cuu-vi-ho.png",
+        "type": "image/png"
+      }
+    ],
+    "rank": "ss",
+    "species": "cuu-vi-ho",
+    "contents": [
+      {
+        "label": "Pet",
+        "value": "Nine-Tailed Fox (Mage class), rank SS"
+      },
+      {
+        "label": "Base stats (fixed)",
+        "value": "HP 405 · ATK 63 · DEF 27 · SPD 45"
+      },
+      {
+        "label": "Signature skill",
+        "value": "Nine tails: each turn one tail deals a small amount of magic damage."
+      },
+      {
+        "label": "Exclusive skin",
+        "value": "“Founder – Rank SS” skin"
+      },
+      {
+        "label": "Early access",
+        "value": "Wave 1 (wave 1 is the earliest)"
+      },
+      {
+        "label": "Marketplace fee discount",
+        "value": "30% off the marketplace fee for in-game trades"
+      },
+      {
+        "label": "Extra build slots",
+        "value": "+3 character build save slots"
+      },
+      {
+        "label": "Title",
+        "value": "“Founder Legendary Beast” shown in game"
+      }
+    ]
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "name": "Genesis Box S · Baby Dragon",
+  "symbol": "GBOX",
+  "description": "Box S – Hero Arena. Species chosen at purchase: Baby Dragon. Fixed contents, no randomness: Pet: Baby Dragon (Mage class), rank S; Base stats (fixed): HP 306 · ATK 48 · DEF 20 · SPD 34; Signature skill: Dragon breath: the first spell each battle deals extra damage.; Exclusive skin: “Founder – Rank S” skin; Early access: Wave 2 (wave 1 is the earliest); Marketplace fee discount: 25% off the marketplace fee for in-game trades; Extra build slots: +2 character build save slots; Title: “Founder Rare Beast” shown in game. An in-game item, not an investment product; no profit is promised.",
+  "image": "http://localhost:5173/art/s-rong-con.png",
+  "external_url": "http://localhost:5173",
+  "attributes": [
+    {
+      "trait_type": "Rank",
+      "value": "S"
+    },
+    {
+      "trait_type": "Species",
+      "value": "Baby Dragon"
+    },
+    {
+      "trait_type": "Class",
+      "value": "Mage"
+    },
+    {
+      "trait_type": "HP",
+      "value": 306
+    },
+    {
+      "trait_type": "ATK",
+      "value": 48
+    },
+    {
+      "trait_type": "DEF",
+      "value": 20
+    },
+    {
+      "trait_type": "SPD",
+      "value": 34
+    },
+    {
+      "trait_type": "Skin",
+      "value": "“Founder – Rank S” skin"
+    },
+    {
+      "trait_type": "Early access wave",
+      "value": 2
+    },
+    {
+      "trait_type": "Marketplace fee discount (%)",
+      "value": 25
+    },
+    {
+      "trait_type": "Extra build slots",
+      "value": 2
+    },
+    {
+      "trait_type": "Title",
+      "value": "Founder Rare Beast"
+    },
+    {
+      "trait_type": "Contents",
+      "value": "Fixed"
+    }
+  ],
+  "properties": {
+    "category": "image",
+    "files": [
+      {
+        "uri": "http://localhost:5173/art/s-rong-con.png",
+        "type": "image/png"
+      }
+    ],
+    "rank": "s",
+    "species": "rong-con",
+    "contents": [
+      {
+        "label": "Pet",
+        "value": "Baby Dragon (Mage class), rank S"
+      },
+      {
+        "label": "Base stats (fixed)",
+        "value": "HP 306 · ATK 48 · DEF 20 · SPD 34"
+      },
+      {
+        "label": "Signature skill",
+        "value": "Dragon breath: the first spell each battle deals extra damage."
+      },
+      {
+        "label": "Exclusive skin",
+        "value": "“Founder – Rank S” skin"
+      },
+      {
+        "label": "Early access",
+        "value": "Wave 2 (wave 1 is the earliest)"
+      },
+      {
+        "label": "Marketplace fee discount",
+        "value": "25% off the marketplace fee for in-game trades"
+      },
+      {
+        "label": "Extra build slots",
+        "value": "+2 character build save slots"
+      },
+      {
+        "label": "Title",
+        "value": "“Founder Rare Beast” shown in game"
+      }
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+node_modules
+.secrets/
+.tools/
+.localnet-ledger/
+dist/
+.env
+.env.*
+!.env.example
+web/public/deployment.json
+.vitest/
+
+# local preview helpers / old screenshots
+screenshots-preview/
+tools-preview/
+deployments/localnet.json
+.sell-demo*.mjs

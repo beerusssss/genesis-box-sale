@@ -1,0 +1,98 @@
+{
+  "name": "Genesis Box B · Striped Tiger",
+  "symbol": "GBOX",
+  "description": "Box B – Hero Arena. Species chosen at purchase: Striped Tiger. Fixed contents, no randomness: Pet: Striped Tiger (Swordsman class), rank B; Base stats (fixed): HP 220 · ATK 24 · DEF 18 · SPD 20; Signature skill: Pounce: the first strike deals extra damage.; Exclusive skin: “Founder – Rank B” skin; Early access: Wave 3 (wave 1 is the earliest); Marketplace fee discount: 15% off the marketplace fee for in-game trades; Extra build slots: +1 character build save slots. An in-game item, not an investment product; no profit is promised.",
+  "image": "http://localhost:5173/art/b-ho-van.png",
+  "external_url": "http://localhost:5173",
+  "attributes": [
+    {
+      "trait_type": "Rank",
+      "value": "B"
+    },
+    {
+      "trait_type": "Species",
+      "value": "Striped Tiger"
+    },
+    {
+      "trait_type": "Class",
+      "value": "Swordsman"
+    },
+    {
+      "trait_type": "HP",
+      "value": 220
+    },
+    {
+      "trait_type": "ATK",
+      "value": 24
+    },
+    {
+      "trait_type": "DEF",
+      "value": 18
+    },
+    {
+      "trait_type": "SPD",
+      "value": 20
+    },
+    {
+      "trait_type": "Skin",
+      "value": "“Founder – Rank B” skin"
+    },
+    {
+      "trait_type": "Early access wave",
+      "value": 3
+    },
+    {
+      "trait_type": "Marketplace fee discount (%)",
+      "value": 15
+    },
+    {
+      "trait_type": "Extra build slots",
+      "value": 1
+    },
+    {
+      "trait_type": "Contents",
+      "value": "Fixed"
+    }
+  ],
+  "properties": {
+    "category": "image",
+    "files": [
+      {
+        "uri": "http://localhost:5173/art/b-ho-van.png",
+        "type": "image/png"
+      }
+    ],
+    "rank": "b",
+    "species": "ho-van",
+    "contents": [
+      {
+        "label": "Pet",
+        "value": "Striped Tiger (Swordsman class), rank B"
+      },
+      {
+        "label": "Base stats (fixed)",
+        "value": "HP 220 · ATK 24 · DEF 18 · SPD 20"
+      },
+      {
+        "label": "Signature skill",
+        "value": "Pounce: the first strike deals extra damage."
+      },
+      {
+        "label": "Exclusive skin",
+        "value": "“Founder – Rank B” skin"
+      },
+      {
+        "label": "Early access",
+        "value": "Wave 3 (wave 1 is the earliest)"
+      },
+      {
+        "label": "Marketplace fee discount",
+        "value": "15% off the marketplace fee for in-game trades"
+      },
+      {
+        "label": "Extra build slots",
+        "value": "+1 character build save slots"
+      }
+    ]
+  }
+}

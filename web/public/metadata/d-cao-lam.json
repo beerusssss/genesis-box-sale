@@ -1,0 +1,94 @@
+{
+  "name": "Genesis Box D · Blue Fox",
+  "symbol": "GBOX",
+  "description": "Box D – Hero Arena. Species chosen at purchase: Blue Fox. Fixed contents, no randomness: Pet: Blue Fox (Mage class), rank D; Base stats (fixed): HP 113 · ATK 18 · DEF 8 · SPD 13; Signature skill: Illusion fire: the first spell each battle ignores extra armor.; Exclusive skin: “Founder – Rank D” skin; Early access: Wave 4 (wave 1 is the earliest); Marketplace fee discount: 8% off the marketplace fee for in-game trades. An in-game item, not an investment product; no profit is promised.",
+  "image": "http://localhost:5173/art/d-cao-lam.png",
+  "external_url": "http://localhost:5173",
+  "attributes": [
+    {
+      "trait_type": "Rank",
+      "value": "D"
+    },
+    {
+      "trait_type": "Species",
+      "value": "Blue Fox"
+    },
+    {
+      "trait_type": "Class",
+      "value": "Mage"
+    },
+    {
+      "trait_type": "HP",
+      "value": 113
+    },
+    {
+      "trait_type": "ATK",
+      "value": 18
+    },
+    {
+      "trait_type": "DEF",
+      "value": 8
+    },
+    {
+      "trait_type": "SPD",
+      "value": 13
+    },
+    {
+      "trait_type": "Skin",
+      "value": "“Founder – Rank D” skin"
+    },
+    {
+      "trait_type": "Early access wave",
+      "value": 4
+    },
+    {
+      "trait_type": "Marketplace fee discount (%)",
+      "value": 8
+    },
+    {
+      "trait_type": "Extra build slots",
+      "value": 0
+    },
+    {
+      "trait_type": "Contents",
+      "value": "Fixed"
+    }
+  ],
+  "properties": {
+    "category": "image",
+    "files": [
+      {
+        "uri": "http://localhost:5173/art/d-cao-lam.png",
+        "type": "image/png"
+      }
+    ],
+    "rank": "d",
+    "species": "cao-lam",
+    "contents": [
+      {
+        "label": "Pet",
+        "value": "Blue Fox (Mage class), rank D"
+      },
+      {
+        "label": "Base stats (fixed)",
+        "value": "HP 113 · ATK 18 · DEF 8 · SPD 13"
+      },
+      {
+        "label": "Signature skill",
+        "value": "Illusion fire: the first spell each battle ignores extra armor."
+      },
+      {
+        "label": "Exclusive skin",
+        "value": "“Founder – Rank D” skin"
+      },
+      {
+        "label": "Early access",
+        "value": "Wave 4 (wave 1 is the earliest)"
+      },
+      {
+        "label": "Marketplace fee discount",
+        "value": "8% off the marketplace fee for in-game trades"
+      }
+    ]
+  }
+}

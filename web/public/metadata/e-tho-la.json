@@ -1,0 +1,94 @@
+{
+  "name": "Genesis Box E · Leaf Rabbit",
+  "symbol": "GBOX",
+  "description": "Box E – Hero Arena. Species chosen at purchase: Leaf Rabbit. Fixed contents, no randomness: Pet: Leaf Rabbit (Archer class), rank E; Base stats (fixed): HP 95 · ATK 11 · DEF 7 · SPD 14; Signature skill: Dodge hop: improved dodging on the first turn.; Exclusive skin: “Founder – Rank E” skin; Early access: Wave 4 (wave 1 is the earliest); Marketplace fee discount: 5% off the marketplace fee for in-game trades. An in-game item, not an investment product; no profit is promised.",
+  "image": "http://localhost:5173/art/e-tho-la.png",
+  "external_url": "http://localhost:5173",
+  "attributes": [
+    {
+      "trait_type": "Rank",
+      "value": "E"
+    },
+    {
+      "trait_type": "Species",
+      "value": "Leaf Rabbit"
+    },
+    {
+      "trait_type": "Class",
+      "value": "Archer"
+    },
+    {
+      "trait_type": "HP",
+      "value": 95
+    },
+    {
+      "trait_type": "ATK",
+      "value": 11
+    },
+    {
+      "trait_type": "DEF",
+      "value": 7
+    },
+    {
+      "trait_type": "SPD",
+      "value": 14
+    },
+    {
+      "trait_type": "Skin",
+      "value": "“Founder – Rank E” skin"
+    },
+    {
+      "trait_type": "Early access wave",
+      "value": 4
+    },
+    {
+      "trait_type": "Marketplace fee discount (%)",
+      "value": 5
+    },
+    {
+      "trait_type": "Extra build slots",
+      "value": 0
+    },
+    {
+      "trait_type": "Contents",
+      "value": "Fixed"
+    }
+  ],
+  "properties": {
+    "category": "image",
+    "files": [
+      {
+        "uri": "http://localhost:5173/art/e-tho-la.png",
+        "type": "image/png"
+      }
+    ],
+    "rank": "e",
+    "species": "tho-la",
+    "contents": [
+      {
+        "label": "Pet",
+        "value": "Leaf Rabbit (Archer class), rank E"
+      },
+      {
+        "label": "Base stats (fixed)",
+        "value": "HP 95 · ATK 11 · DEF 7 · SPD 14"
+      },
+      {
+        "label": "Signature skill",
+        "value": "Dodge hop: improved dodging on the first turn."
+      },
+      {
+        "label": "Exclusive skin",
+        "value": "“Founder – Rank E” skin"
+      },
+      {
+        "label": "Early access",
+        "value": "Wave 4 (wave 1 is the earliest)"
+      },
+      {
+        "label": "Marketplace fee discount",
+        "value": "5% off the marketplace fee for in-game trades"
+      }
+    ]
+  }
+}
